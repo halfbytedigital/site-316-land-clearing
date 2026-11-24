@@ -1,18 +1,19 @@
 ---
 import { site } from "../data/site";
+import Eyebrow from "./sections/Eyebrow.astro";
 
 const first = site.comparisons[0];
-const multiple = site.comparisons.length > 1;
 ---
 
-<section class="section">
+<section class="section" data-gallery>
 	<div class="container">
 		<div data-reveal>
+			<Eyebrow label="Recent work" />
 			<h2>{site.galleryHeading}</h2>
 		</div>
 		<p class="lede">{site.galleryIntro}</p>
 		<div class="compare" data-compare>
-			<figure class="photo compare-photo" data-reveal>
+			<figure class="photo compare-photo" id="job-compare" role="tabpanel" aria-label="Before and after" data-reveal>
 			<div class="photo-frame">
 			<div class="compare-frame">
 				<img
@@ -45,44 +46,36 @@ const multiple = site.comparisons.length > 1;
 			</div>
 			</div>
 			</figure>
-			{
-				multiple && (
-			<div class="compare-tabs" role="group" aria-label="Jobs">
-				{
-					site.comparisons.map((job, index) => (
-						<button
-							type="button"
-							data-tab
-							data-index={index}
-							data-before-src={job.before.src}
-							data-after-src={job.after.src}
-							data-before-alt={job.before.alt}
-							data-after-alt={job.after.alt}
-							aria-pressed={index === 0 ? "true" : "false"}
-						>
-							{job.label}
-						</button>
-					))
-				}
-			</div>
-				)
-			}
 		</div>
-		{
-			multiple && (
-		<ul class="photo-strip">
+		<div class="strip-scroller" data-strip>
+			<button type="button" class="strip-arrow is-prev" data-strip-prev hidden aria-label="Previous jobs">
+				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+					<path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2"></path>
+				</svg>
+			</button>
+			<ul
+				class="photo-strip"
+				role="tablist"
+				aria-label="Jobs"
+				style={`--count: ${site.comparisons.length}`}
+			>
 			{
 				site.comparisons.map((job, index) => (
-					<li>
+					<li role="presentation">
 						<button
 							type="button"
+							role="tab"
 							data-tab
+							id={`job-tab-${index}`}
 							data-index={index}
 							data-before-src={job.before.src}
 							data-after-src={job.after.src}
 							data-before-alt={job.before.alt}
 							data-after-alt={job.after.alt}
+							aria-controls="job-compare"
+							aria-selected={index === 0 ? "true" : "false"}
 							aria-pressed={index === 0 ? "true" : "false"}
+							tabindex={index === 0 ? 0 : -1}
 						>
 							<span class="strip-shot">
 								<img
@@ -99,15 +92,20 @@ const multiple = site.comparisons.length > 1;
 					</li>
 				))
 			}
-		</ul>
-			)
-		}
+			</ul>
+			<button type="button" class="strip-arrow is-next" data-strip-next hidden aria-label="Next jobs">
+				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+					<path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2"></path>
+				</svg>
+			</button>
+		</div>
 	</div>
 </section>
 
 <script>
-	const root = document.querySelector("[data-compare]");
-	if (root instanceof HTMLElement) {
+	const root = document.querySelector("[data-gallery]");
+	if (root instanceof HTMLElement && root.dataset.bound !== "true") {
+		root.dataset.bound = "true";
 		const before = root.querySelector("[data-before]");
 		const after = root.querySelector("[data-after]");
 		const range = root.querySelector("[data-range]");
@@ -127,9 +125,11 @@ const multiple = site.comparisons.length > 1;
 		const selectJob = (tab: HTMLButtonElement) => {
 			const index = tab.dataset.index;
 			for (const item of tabs) {
-				if (item instanceof HTMLButtonElement) {
-					item.setAttribute("aria-pressed", item.dataset.index === index ? "true" : "false");
-				}
+				if (!(item instanceof HTMLButtonElement)) continue;
+				const selected = item.dataset.index === index;
+				item.setAttribute("aria-pressed", selected ? "true" : "false");
+				item.setAttribute("aria-selected", selected ? "true" : "false");
+				item.tabIndex = selected ? 0 : -1;
 			}
 			if (before instanceof HTMLImageElement) {
 				before.src = tab.dataset.beforeSrc ?? "";
@@ -145,14 +145,66 @@ const multiple = site.comparisons.length > 1;
 			}
 		};
 
+		const buttons = tabs.filter((tab): tab is HTMLButtonElement => tab instanceof HTMLButtonElement);
+		const strip = root.querySelector("[data-strip]");
+		const list = root.querySelector(".photo-strip");
+		const prev = root.querySelector("[data-strip-prev]");
+		const next = root.querySelector("[data-strip-next]");
+
+		const updateStrip = () => {
+			if (!(strip instanceof HTMLElement) || !(list instanceof HTMLElement)) return;
+			const desktop = window.matchMedia("(min-width: 1024px)").matches;
+			strip.classList.remove("is-fit");
+			const fits = desktop && list.scrollWidth <= list.clientWidth + 1;
+			strip.classList.toggle("is-fit", fits);
+			const overflow = !fits && list.scrollWidth > list.clientWidth + 1;
+			strip.classList.toggle("is-overflow", overflow);
+			const max = list.scrollWidth - list.clientWidth;
+			const atStart = list.scrollLeft <= 1;
+			const atEnd = list.scrollLeft >= max - 1;
+			strip.classList.toggle("is-end", !overflow || atEnd);
+			if (prev instanceof HTMLButtonElement) prev.hidden = !(desktop && overflow) || atStart;
+			if (next instanceof HTMLButtonElement) next.hidden = !(desktop && overflow) || atEnd;
+		};
+
+		const scrollStrip = (direction: number) => {
+			if (!(list instanceof HTMLElement)) return;
+			const thumb = list.querySelector("li");
+			const amount = thumb instanceof HTMLElement ? thumb.getBoundingClientRect().width + 12 : list.clientWidth * 0.8;
+			list.scrollBy({ left: direction * amount, behavior: "smooth" });
+		};
+
 		if (range instanceof HTMLInputElement) {
 			range.addEventListener("input", () => setPosition(range.value));
 			setPosition(range.value);
 		}
 
-		for (const tab of tabs) {
-			if (!(tab instanceof HTMLButtonElement)) continue;
+		for (const tab of buttons) {
 			tab.addEventListener("click", () => selectJob(tab));
 		}
+
+		list?.addEventListener("keydown", (event) => {
+			if (!("key" in event) || typeof event.key !== "string") return;
+			const current = buttons.findIndex((tab) => tab.getAttribute("aria-pressed") === "true");
+			if (current < 0) return;
+			let nextIndex = current;
+			if (event.key === "ArrowRight") nextIndex = Math.min(buttons.length - 1, current + 1);
+			else if (event.key === "ArrowLeft") nextIndex = Math.max(0, current - 1);
+			else if (event.key === "Home") nextIndex = 0;
+			else if (event.key === "End") nextIndex = buttons.length - 1;
+			else return;
+			event.preventDefault();
+			const tab = buttons[nextIndex];
+			if (!tab || nextIndex === current) return;
+			selectJob(tab);
+			tab.focus();
+			tab.scrollIntoView({ inline: "nearest", block: "nearest" });
+		});
+
+		prev?.addEventListener("click", () => scrollStrip(-1));
+		next?.addEventListener("click", () => scrollStrip(1));
+		list?.addEventListener("scroll", () => updateStrip(), { passive: true });
+		window.addEventListener("resize", () => updateStrip());
+		updateStrip();
 	}
 </script>

@@ -1,13 +1,25 @@
 ---
-import { site } from "../data/site";
+import { config, site } from "../data/site";
 
+const endpoint = config.formEndpoint.trim();
 const options = [
-	...site.services.map((service) => ({ value: service.id, label: service.title })),
+	...site.services.map((service) => ({
+		value: service.id,
+		label:
+			service.id === "stump-grinding-and-removal" ? site.contact.stumpOption : service.title,
+	})),
 	{ value: site.contact.otherOption, label: site.contact.otherOption },
 ];
 ---
 
-<form class="form-card" data-contact-form>
+<form
+	class="form-card"
+	data-contact-form
+	data-endpoint={endpoint}
+	method="post"
+	enctype="multipart/form-data"
+	action={endpoint || undefined}
+>
 	<div class="form-grid">
 		<label class="field">
 			Name
@@ -36,9 +48,14 @@ const options = [
 			{site.contact.messageLabel}
 			<textarea name="message" required />
 		</label>
+		<label class="field field-full">
+			{site.contact.photoLabel}
+			<input name="photos" type="file" accept="image/*" multiple />
+		</label>
 	</div>
 	<p class="form-status" data-form-status role="status" hidden></p>
 	<button class="btn btn-block" type="submit">{site.contact.submitLabel}</button>
+	<p class="form-note">{site.contact.privacyNote}</p>
 </form>
 
 <script>
@@ -55,8 +72,9 @@ const options = [
 	}
 
 	form?.addEventListener("submit", (event) => {
-		event.preventDefault();
 		if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) return;
+		if (form.dataset.endpoint?.trim()) return;
+		event.preventDefault();
 		if (!form.checkValidity()) {
 			form.reportValidity();
 			return;

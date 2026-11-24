@@ -577,43 +577,90 @@ a:not(.btn):hover {
 	cursor: ew-resize;
 }
 
-.compare-tabs {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 0.9rem;
+.strip-scroller {
+	position: relative;
+	margin-top: 1.6rem;
 }
 
-.compare-tabs button {
-	border: 1px solid var(--color-line);
-	background: transparent;
-	padding: 0.4rem 0.85rem;
-	font-family: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
-	font-size: 1.2rem;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	line-height: 1;
-	text-transform: uppercase;
+.strip-arrow {
+	display: none;
+	position: absolute;
+	z-index: 2;
+	top: calc(14rem * 3 / 8);
+	transform: translateY(-50%);
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	background: color-mix(in srgb, var(--color-background) 82%, transparent);
+	color: var(--color-text);
 	cursor: pointer;
 }
 
-.compare-tabs button[aria-pressed="true"] {
-	border-color: var(--color-primary);
-	background: var(--color-primary);
-	color: var(--color-on-primary);
+.strip-arrow.is-prev {
+	left: 0;
+}
+
+.strip-arrow.is-next {
+	right: 0;
+}
+
+.strip-arrow:hover {
+	color: var(--color-primary);
+}
+
+.strip-arrow[hidden] {
+	display: none;
 }
 
 .photo-strip {
 	display: flex;
 	gap: 0.75rem;
 	max-width: 100%;
-	margin-top: 1.6rem;
+	margin: 0;
 	overflow-x: auto;
-	padding-bottom: 0.3rem;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.photo-strip::-webkit-scrollbar {
+	display: none;
+}
+
+.strip-scroller.is-overflow:not(.is-end) .photo-strip {
+	-webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 56px), transparent 100%);
+	mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 56px), transparent 100%);
 }
 
 .photo-strip li {
 	flex: 0 0 14rem;
+	scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+	.strip-scroller.is-overflow .strip-arrow {
+		display: inline-flex;
+	}
+
+	.strip-scroller.is-overflow .strip-arrow[hidden] {
+		display: none;
+	}
+
+	.strip-scroller.is-fit .photo-strip {
+		display: grid;
+		grid-template-columns: repeat(var(--count), 1fr);
+		overflow: hidden;
+		scroll-snap-type: none;
+		mask-image: none;
+	}
+
+	.strip-scroller.is-fit .photo-strip li {
+		flex: none;
+		width: auto;
+		min-width: 0;
+	}
 }
 
 .photo-strip button {
@@ -631,16 +678,24 @@ a:not(.btn):hover {
 	color: var(--color-primary);
 }
 
+.photo-strip button[aria-pressed="true"] .strip-shot {
+	outline: 2px solid var(--color-primary);
+	outline-offset: -2px;
+}
+
 .strip-shot {
 	position: relative;
+	display: block;
+	width: 100%;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
 }
 
 .strip-shot img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
-	aspect-ratio: 4 / 3;
 	object-fit: cover;
 }
 
@@ -919,8 +974,54 @@ a:not(.btn):hover {
 
 .contact-facts {
 	display: grid;
-	gap: 0.8rem;
+	gap: 32px;
 	align-content: start;
+	justify-items: start;
+}
+
+.contact-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.contact-actions .btn {
+	height: 52px;
+	min-height: 52px;
+}
+
+.contact-facts h2 {
+	margin-bottom: 16px;
+	font-size: 28px;
+	line-height: 1.1;
+}
+
+.next-steps {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.next-steps li {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.next-steps span {
+	color: var(--color-primary);
+	font-family: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
+	font-size: 28px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.contact-facts .review-badge {
+	margin-top: 0;
 }
 
 .phone-display {
@@ -981,17 +1082,32 @@ a:not(.btn):hover {
 .field textarea,
 .field select {
 	width: 100%;
-	min-height: 2.6rem;
+	min-height: 48px;
 	padding: 0.45rem 0.75rem;
 	border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent);
 	border-radius: 0;
 	background: transparent;
 	color: var(--color-text);
+	font-size: 16px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
 }
 
 .field textarea {
 	min-height: 8.5rem;
 	resize: vertical;
+}
+
+.form-note {
+	margin: 0;
+	color: var(--color-muted);
+	font-size: 16px;
+	line-height: 1.5;
 }
 
 .form-status {
@@ -2087,6 +2203,12 @@ a:not(.btn):hover {
 
 	.btn:not(.header-cta):not(.btn-outline) {
 		width: 100%;
+	}
+
+	.contact-actions .btn {
+		width: auto;
+		height: 52px;
+		min-height: 52px;
 	}
 
 	.hero {

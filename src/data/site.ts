@@ -29,6 +29,8 @@ export type SitePoint = {
 export type SiteComparison = {
 	label: string;
 	caption: string;
+	/** False until this job has a real before and after of the same place. */
+	matchedPair: boolean;
 	before: SiteImage;
 	after: SiteImage;
 };
@@ -54,6 +56,11 @@ export type SiteColors = {
 	text: string;
 	muted: string;
 	line: string;
+};
+
+/** Leave formEndpoint empty to keep the contact form from submitting. */
+export const config = {
+	formEndpoint: "",
 };
 
 export const site = {
@@ -233,11 +240,12 @@ export const site = {
 		},
 	] satisfies SitePoint[],
 	galleryHeading: "Cleared, mulched and left looking like land again.",
-	galleryIntro: "Drag the line. One real job, before and after the mulcher.",
+	galleryIntro: "Recent jobs around Chattanooga.",
 	comparisons: [
 		{
 			label: "Pines",
 			caption: "Overgrown pines to open ground",
+			matchedPair: true,
 			before: {
 				src: "/images/pines-before.jpg",
 				alt: "Dense scrub crowding tall pines",
@@ -249,6 +257,91 @@ export const site = {
 				alt: "Pines standing in open, mulched ground",
 				width: 1900,
 				height: 950,
+			},
+		},
+		{
+			label: "Foggy flatwoods",
+			caption: "Foggy flatwoods",
+			matchedPair: false,
+			before: {
+				src: "/images/action.jpg",
+				alt: "A foggy pine stand before the understory is opened",
+				width: 1800,
+				height: 1350,
+			},
+			after: {
+				src: "/images/strip-3.jpg",
+				alt: "An opened pine stand with the mulcher parked in the clearing",
+				width: 800,
+				height: 1067,
+			},
+		},
+		{
+			label: "Open field",
+			caption: "Open field",
+			matchedPair: false,
+			before: {
+				src: "/images/about-1.jpg",
+				alt: "A mulcher starting into thick woods on a slope",
+				width: 1800,
+				height: 1201,
+			},
+			after: {
+				src: "/images/strip-1.jpg",
+				alt: "A mulcher on an opened ridge above the river",
+				width: 1200,
+				height: 800,
+			},
+		},
+		{
+			label: "Vine-choked lot",
+			caption: "Vine-choked lot",
+			matchedPair: false,
+			before: {
+				src: "/images/about-4.jpg",
+				alt: "A mulcher clearing a commercial lot beside a road",
+				width: 1800,
+				height: 1201,
+			},
+			after: {
+				src: "/images/strip-4.jpg",
+				alt: "A homesite slope after the brush has been mulched",
+				width: 1200,
+				height: 801,
+			},
+		},
+		{
+			label: "Pine and scrub",
+			caption: "Pine and scrub",
+			matchedPair: false,
+			before: {
+				src: "/images/home-a.jpg",
+				alt: "A Kubota tracked mulcher parked in a stand of pines",
+				width: 1350,
+				height: 1800,
+			},
+			after: {
+				src: "/images/strip-2.jpg",
+				alt: "A mulcher chewing through growth on a commercial lot",
+				width: 1200,
+				height: 801,
+			},
+		},
+		{
+			label: "Wooded tract",
+			caption: "Wooded tract",
+			matchedPair: false,
+			before: {
+				src: "/images/hero-dawn.jpg",
+				alt: "A forestry mulcher on a fog-covered ridge at dawn",
+				width: 1344,
+				height: 768,
+			},
+			after: {
+				src: "/images/about-2.jpg",
+				alt: "A homesite cleared while mature trees stay standing",
+				width: 1800,
+				height: 1201,
 			},
 		},
 	] satisfies SiteComparison[],
@@ -379,7 +472,12 @@ export const site = {
 		serviceLabel: "What do you need?",
 		servicePlaceholder: "Choose a service",
 		otherOption: "Not sure yet",
+		stumpOption: "Stump grinding (Scenic City)",
 		messageLabel: "Tell us about the property",
+		photoLabel: "Photos",
+		privacyNote: "We only use this to contact you about your job.",
+		nextTitle: "What happens next",
+		nextSteps: ["We call you back", "We walk the land", "You get a written quote"],
 	},
 	nav: [
 		{ label: "Services", href: "/services" },

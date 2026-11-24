@@ -1,11 +1,27 @@
 ---
 import { site } from "../data/site";
-import SocialLinks from "./SocialLinks.astro";
+import GoogleBadge from "./sections/GoogleBadge.astro";
+
+const textHref = site.phone.href.replace(/^tel:/, "sms:");
 ---
 
 <div class="contact-facts">
-	<p class="talk-label">{site.contact.talkTitle}</p>
-	<a class="phone-display" href={site.phone.href}>{site.phone.display}</a>
-	<p class="muted">{site.contact.note}</p>
-	<SocialLinks />
+	<div class="contact-actions">
+		<a class="btn" href={site.phone.href}>Call</a>
+		<a class="btn btn-outline" href={textHref}>Text</a>
+	</div>
+	<div>
+		<h2>{site.contact.nextTitle}</h2>
+		<ol class="next-steps">
+			{
+				site.contact.nextSteps.map((step, index) => (
+					<li>
+						<span>{index + 1}</span>
+						{step}
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	<GoogleBadge />
 </div>
