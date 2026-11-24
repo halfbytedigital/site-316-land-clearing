@@ -4,7 +4,7 @@ interface Props {
 	alt: string;
 	width: number;
 	height: number;
-	ratio?: "landscape" | "portrait";
+	ratio?: "landscape" | "portrait" | "wide";
 	caption?: string;
 	loading?: "eager" | "lazy";
 	class?: string;
@@ -23,7 +23,7 @@ const {
 const label = caption.trim();
 ---
 
-<figure class:list={["photo", className, ratio === "portrait" && "is-portrait"]} data-reveal>
+<figure class:list={["photo", className, ratio === "portrait" && "is-portrait", ratio === "wide" && "is-wide"]} data-reveal>
 	<div class="photo-frame">
 		<img src={src} alt={alt} width={width} height={height} loading={loading} />
 	</div>

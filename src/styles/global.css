@@ -1415,6 +1415,10 @@ a:not(.btn):hover {
 	align-items: center;
 }
 
+.split-block.is-start {
+	align-items: start;
+}
+
 .band-copy h2,
 .closing-cta h2,
 .cta-strip h2 {
@@ -1577,20 +1581,25 @@ a:not(.btn):hover {
 }
 
 .service-index {
+	margin: var(--stack-head) 0 0;
+	padding: 0;
+	list-style: none;
 	border-bottom: 1px solid var(--color-line);
 }
 
 .service-index li {
 	display: grid;
-	grid-template-columns: 64px minmax(0, 1fr);
-	column-gap: 1.5rem;
-	align-items: baseline;
-	padding: 1.6rem 0;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	padding: 28px 0;
 	border-top: 1px solid var(--color-line);
 	scroll-margin-top: 5.5rem;
 }
 
 .service-index span {
+	display: block;
+	margin-bottom: 8px;
 	color: var(--color-primary);
 	font-family: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
 	font-size: 28px;
@@ -1598,8 +1607,8 @@ a:not(.btn):hover {
 	line-height: 1;
 }
 
-.service-index h2 {
-	font-size: clamp(28px, 4vw, 40px);
+.service-index h3 {
+	font-size: 40px;
 	line-height: 1.1;
 }
 
@@ -1623,12 +1632,11 @@ a:not(.btn):hover {
 	font-size: 18px;
 }
 
-@media (max-width: 700px) {
-	.service-index li {
-		grid-template-columns: 2.5rem minmax(0, 1fr);
-		column-gap: 0.75rem;
+@media (min-width: 768px) {
+	.service-index li.has-photo {
+		grid-template-columns: minmax(0, 1fr) minmax(240px, 420px);
+		column-gap: var(--gutter-split);
 	}
-
 }
 
 @media (min-width: 900px) {
@@ -1747,6 +1755,10 @@ a:not(.btn):hover {
 
 .photo.is-portrait img {
 	aspect-ratio: 4 / 5;
+}
+
+.photo.is-wide img {
+	aspect-ratio: 16 / 9;
 }
 
 .photo figcaption {

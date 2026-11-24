@@ -1,7 +1,10 @@
 ---
 import { site } from "../data/site";
 
-const options = [...site.services.map((service) => service.title), site.contact.otherOption];
+const options = [
+	...site.services.map((service) => ({ value: service.id, label: service.title })),
+	{ value: site.contact.otherOption, label: site.contact.otherOption },
+];
 ---
 
 <form class="form-card" data-contact-form>
@@ -26,7 +29,7 @@ const options = [...site.services.map((service) => service.title), site.contact.
 			{site.contact.serviceLabel}
 			<select name="service" required>
 				<option value="" disabled selected>{site.contact.servicePlaceholder}</option>
-				{options.map((option) => <option value={option}>{option}</option>)}
+				{options.map((option) => <option value={option.value}>{option.label}</option>)}
 			</select>
 		</label>
 		<label class="field field-full">
@@ -41,6 +44,15 @@ const options = [...site.services.map((service) => service.title), site.contact.
 <script>
 	const form = document.querySelector("[data-contact-form]");
 	const status = document.querySelector("[data-form-status]");
+	const requested = new URLSearchParams(window.location.search).get("service");
+	const serviceField = form?.querySelector('select[name="service"]');
+	if (
+		requested &&
+		serviceField instanceof HTMLSelectElement &&
+		[...serviceField.options].some((option) => option.value === requested)
+	) {
+		serviceField.value = requested;
+	}
 
 	form?.addEventListener("submit", (event) => {
 		event.preventDefault();

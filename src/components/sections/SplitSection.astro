@@ -18,6 +18,7 @@ interface Props {
 	eyebrow?: string;
 	link?: { label: string; href: string };
 	stat?: string;
+	align?: "center" | "start";
 }
 
 const {
@@ -33,6 +34,7 @@ const {
 	eyebrow = "",
 	link,
 	stat = "",
+	align = "center",
 } = Astro.props;
 
 const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
@@ -42,7 +44,7 @@ const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.tri
 <section class:list={["band", { "band-surface": surface }]}>
 	<Container>
 		<div
-			class="split-block"
+			class:list={["split-block", align === "start" && "is-start"]}
 			data-image-side={image ? imageSide : "none"}
 			data-columns={image ? columns : "even"}
 		>

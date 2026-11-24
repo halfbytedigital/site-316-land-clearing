@@ -19,16 +19,18 @@ import { site } from "../data/site";
 	<ServiceIndex />
 	<SplitSection
 		surface
+		eyebrow="Why mulch"
 		title={site.reasonsHeading}
 		image={site.servicesPage.reasonsImage}
 		imageSide="left"
 		features={site.reasons}
+		align="start"
 	/>
 	<CtaStrip
-		eyebrow={site.partner.eyebrow}
+		eyebrow="Stumps"
 		title={site.partner.servicesTitle}
 		href={site.partner.href}
 		label={site.partner.linkLabel}
 	/>
-	<ClosingCta />
+	<ClosingCta eyebrow="Next step" />
 </BaseLayout>

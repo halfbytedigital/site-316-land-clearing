@@ -18,7 +18,7 @@ export type SiteService = {
 	description: string;
 	linkLabel: string;
 	href: string;
-	image: SiteImage;
+	image?: SiteImage;
 };
 
 export type SitePoint = {
@@ -94,7 +94,7 @@ export const site = {
 	servicesPage: {
 		documentTitle: "Land Clearing & Forestry Mulching Services | 316 Land Clearing",
 		title: "What we clear",
-		lede: "Clearing tomorrow's landscapes today, from a quarter acre to a whole ridge.",
+		lede: "Forestry mulching, underbrush, site prep and right-of-way clearing on slopes up to 65°, within 100 miles of Chattanooga.",
 		image: {
 			src: "/images/woods-mulcher.jpg",
 			alt: "A tracked mulcher cutting brush on a wooded slope",
@@ -119,10 +119,10 @@ export const site = {
 			linkLabel: "Forestry mulching →",
 			href: "/services#forestry-mulching",
 			image: {
-				src: "/images/home-a.jpg",
-				alt: "A Kubota tracked mulcher parked in a stand of pines",
-				width: 1350,
-				height: 1800,
+				src: "/images/woods-mulcher.jpg",
+				alt: "A tracked mulcher cutting brush on a wooded slope",
+				width: 1920,
+				height: 1281,
 			},
 		},
 		{
@@ -135,10 +135,10 @@ export const site = {
 			linkLabel: "Underbrush clearing →",
 			href: "/services#underbrush-clearing",
 			image: {
-				src: "/images/action.jpg",
-				alt: "A pine stand with undergrowth and morning light",
+				src: "/images/about-1.jpg",
+				alt: "A tracked forestry mulcher cutting brush on a wooded slope",
 				width: 1800,
-				height: 1350,
+				height: 1201,
 			},
 		},
 		{
@@ -151,10 +151,10 @@ export const site = {
 			linkLabel: "Site prep →",
 			href: "/services#new-construction-site-prep",
 			image: {
-				src: "/images/about-2.jpg",
-				alt: "A mulcher working the slope beside a hillside house",
-				width: 1800,
-				height: 1201,
+				src: "/images/strip-4.jpg",
+				alt: "A tracked mulcher working a steep slope beside a house",
+				width: 1200,
+				height: 801,
 			},
 		},
 		{
@@ -182,12 +182,6 @@ export const site = {
 				"Utility corridors, easements and access roads cut back and kept maintainable, including brow clearing on steep banks.",
 			linkLabel: "Right-of-way →",
 			href: "/services#right-of-way-clearing",
-			image: {
-				src: "/images/home-b.jpg",
-				alt: "A mulcher on a steep ridge with a river and bluffs behind it",
-				width: 1800,
-				height: 1200,
-			},
 		},
 		{
 			id: "stump-grinding-and-removal",
@@ -196,13 +190,6 @@ export const site = {
 			description: "Handled by our sister company, Scenic City Stump Grinding.",
 			linkLabel: "Scenic City Stump Grinding →",
 			href: "/stump-grinding",
-			image: {
-				src: "/images/about-3.jpg",
-				alt: "Scenic City Stump Grinding logo",
-				width: 1800,
-				height: 1346,
-				fit: "contain",
-			},
 		},
 	] satisfies SiteService[],
 	reasonsHeading: "Why mulch instead of bulldoze?",
