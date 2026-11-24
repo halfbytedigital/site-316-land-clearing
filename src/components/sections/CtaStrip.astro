@@ -7,26 +7,39 @@ interface Props {
 	label: string;
 	surface?: boolean;
 	tone?: "default" | "green";
+	layout?: "band" | "card";
 }
 
-const { title, href, label, surface = false, tone = "default" } = Astro.props;
+const { title, href, label, surface = false, tone = "default", layout = "band" } = Astro.props;
 const lines = Array.isArray(title) ? title : [title];
+const eyebrow = lines[0]
+	.replace(/[?.!,]/g, "")
+	.trim()
+	.split(/\s+/)
+	.slice(0, 3)
+	.join(" ");
 ---
 
-<section class:list={["cta-strip", { "band-surface": surface, "is-green": tone === "green" }]}>
+<section
+	class:list={["cta-strip", { "band-surface": surface, "is-green": tone === "green", "is-card": layout === "card" }]}
+	data-reveal
+>
 	<Container>
 		<div class="cta-strip-inner">
-			<h2>
-				{
-					lines.map((line, index) => (
-						<>
-							{index > 0 && <br />}
-							{line}
-						</>
-					))
-				}
-			</h2>
-			<a class="btn btn-outline" href={href}>{label}</a>
+			<div>
+				{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+				<h2>
+					{
+						lines.map((line, index) => (
+							<>
+								{index > 0 && <br />}
+								{line}
+							</>
+						))
+					}
+				</h2>
+			</div>
+			<a class:list={["btn", layout === "band" && "btn-outline"]} href={href}>{label}</a>
 		</div>
 	</Container>
 </section>

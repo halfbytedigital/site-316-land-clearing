@@ -10,8 +10,6 @@ import { site, type SiteImage } from "./site";
  * - foundedYear
  * - insured: coverage text
  * - licenses
- * - equipment.make
- * - equipment.model
  * - jobsCompleted
  * - google.rating
  * - google.count
@@ -53,6 +51,7 @@ type AboutPage = {
 		make: string | null;
 		model: string | null;
 		note: string | null;
+		specs: [string, string][];
 		image: SiteImage | null;
 	};
 	jobsCompleted: number | null;
@@ -92,9 +91,15 @@ export const about: AboutPage = {
 	insured: null,
 	licenses: null,
 	equipment: {
-		make: null,
-		model: null,
+		make: "Green Climber",
+		model: "LV800 Pro",
 		note: "Works slopes up to 65°",
+		specs: [
+			["Engine", "75 hp Kohler turbo diesel"],
+			["Cutting width", "61 in"],
+			["Remote range", "Up to 500 ft — no one in a cab on the slope"],
+			["Tracks", "Extend 60–75 in for stability"],
+		],
 		image: {
 			src: "/images/about-1.jpg",
 			alt: "A tracked forestry mulcher cutting brush on a wooded slope",
@@ -181,15 +186,20 @@ export function trustStats(page: AboutPage = about): AboutStat[] {
 	return stats;
 }
 
-export function machineFacts(page: AboutPage = about): string[] {
-	const lines: string[] = [];
-	if (filled(page.equipment.make)) lines.push(`Make: ${page.equipment.make}`);
-	if (filled(page.equipment.model)) lines.push(`Model: ${page.equipment.model}`);
-	if (filled(page.equipment.note)) lines.push(page.equipment.note);
-	for (const license of page.licenses ?? []) {
-		if (filled(license)) lines.push(license);
+export type MachineSpec = {
+	label: string;
+	value: string;
+};
+
+/** Spec rows for The machine. The slope note stays a lead, not a row. */
+export function machineSpecs(page: AboutPage = about): MachineSpec[] {
+	const rows: MachineSpec[] = [];
+	if (filled(page.equipment.make)) rows.push({ label: "Make", value: page.equipment.make.trim() });
+	if (filled(page.equipment.model)) rows.push({ label: "Model", value: page.equipment.model.trim() });
+	for (const [label, value] of page.equipment.specs) {
+		if (filled(label) && filled(value)) rows.push({ label: label.trim(), value: value.trim() });
 	}
-	return lines;
+	return rows;
 }
 
 export function visibleReviews(page: AboutPage = about): AboutReview[] {

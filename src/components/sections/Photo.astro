@@ -1,0 +1,31 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+	ratio?: "landscape" | "portrait";
+	caption?: string;
+	loading?: "eager" | "lazy";
+	class?: string;
+}
+
+const {
+	src,
+	alt,
+	width,
+	height,
+	ratio = "landscape",
+	caption = "",
+	loading = "eager",
+	class: className,
+} = Astro.props;
+const label = caption.trim();
+---
+
+<figure class:list={["photo", className, ratio === "portrait" && "is-portrait"]}>
+	<div class="photo-frame">
+		<img src={src} alt={alt} width={width} height={height} loading={loading} />
+	</div>
+	{label && <figcaption>{label}</figcaption>}
+</figure>

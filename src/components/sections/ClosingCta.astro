@@ -8,10 +8,17 @@ interface Props {
 }
 
 const { title = site.cta.title, body = site.cta.body } = Astro.props;
+const eyebrow = title
+	.replace(/[?.!,]/g, "")
+	.trim()
+	.split(/\s+/)
+	.slice(0, 3)
+	.join(" ");
 ---
 
-<section class="closing-cta">
+<section class="closing-cta" data-reveal>
 	<Container>
+		{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 		<h2>{title}</h2>
 		{body && <p>{body}</p>}
 		<div class="actions">

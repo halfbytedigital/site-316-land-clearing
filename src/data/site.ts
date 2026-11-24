@@ -407,8 +407,8 @@ export const site = {
 	colors: {
 		primary: "#fa6e1d",
 		onPrimary: "#0b110f",
-		background: "#171c1a",
-		surface: "#0b110f",
+		background: "#1A201D",
+		surface: "#0E1513",
 		secondary: "#1b3427",
 		text: "#f0efe7",
 		muted: "#a5b6aa",

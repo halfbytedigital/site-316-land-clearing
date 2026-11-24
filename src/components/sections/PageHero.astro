@@ -1,6 +1,7 @@
 ---
 import type { SiteImage } from "../../data/site";
 import Container from "./Container.astro";
+import Photo from "./Photo.astro";
 
 interface Props {
 	variant?: "image" | "solid-green" | "plain";
@@ -37,7 +38,6 @@ const {
 const lines = Array.isArray(title) ? title : [title];
 const ledes = (Array.isArray(lede) ? lede : lede ? [lede] : []).filter((paragraph) => paragraph.trim());
 const caption = sideCaption?.trim() ?? "";
-const ratio = sideRatio === "portrait" ? "4 / 5" : "4 / 3";
 ---
 
 <section
@@ -54,24 +54,9 @@ const ratio = sideRatio === "portrait" ? "4 / 5" : "4 / 3";
 			</div>
 		)
 	}
-	<Container class="hero-block-inner">
-		{
-			sideImage && (
-				<figure class="hero-block-side" style={`--side-ratio: ${ratio}`}>
-					<div class="hero-block-frame">
-						<img
-							src={sideImage.src}
-							alt={sideImage.alt}
-							width={sideImage.width}
-							height={sideImage.height}
-						/>
-					</div>
-					{caption && <figcaption>{caption}</figcaption>}
-				</figure>
-			)
-		}
+	<Container class="hero-block-inner" reveal={split}>
 		<div class="hero-block-copy">
-			{eyebrow && <p class="kicker">{eyebrow}</p>}
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h1>
 				{
 					lines.map((line, index) => (
@@ -101,5 +86,19 @@ const ratio = sideRatio === "portrait" ? "4 / 5" : "4 / 3";
 				)
 			}
 		</div>
+		<slot name="mid" />
+		{
+			sideImage && (
+				<Photo
+					class="hero-block-side"
+					src={sideImage.src}
+					alt={sideImage.alt}
+					width={sideImage.width}
+					height={sideImage.height}
+					ratio={sideRatio}
+					caption={caption}
+				/>
+			)
+		}
 	</Container>
 </section>

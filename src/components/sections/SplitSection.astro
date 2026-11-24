@@ -2,6 +2,7 @@
 import type { SiteImage, SitePoint } from "../../data/site";
 import Container from "./Container.astro";
 import FeatureList from "./FeatureList.astro";
+import Photo from "./Photo.astro";
 
 interface Props {
 	title: string;
@@ -11,6 +12,8 @@ interface Props {
 	ratio?: "landscape" | "portrait";
 	surface?: boolean;
 	features?: SitePoint[];
+	specs?: { label: string; value: string }[];
+	columns?: "even" | "image-heavy";
 }
 
 const {
@@ -21,34 +24,82 @@ const {
 	ratio = "landscape",
 	surface = false,
 	features,
+	specs,
+	columns = "even",
 } = Astro.props;
 
 const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
+const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.trim());
+const eyebrow = title
+	.replace(/[?.!,]/g, "")
+	.trim()
+	.split(/\s+/)
+	.slice(0, 3)
+	.join(" ");
+const singleLine =
+	paragraphs.length === 1 && !(features && features.length > 0) && specRows.length === 0;
 ---
 
-<section class:list={["band", { "band-surface": surface }]}>
+<section class:list={["band", { "band-surface": surface }]} data-reveal>
 	<Container>
 		<div
 			class="split-block"
 			data-image-side={image ? imageSide : "none"}
-			style={`--split-ratio: ${ratio === "portrait" ? "4 / 5" : "4 / 3"}`}
+			data-columns={image ? columns : "even"}
 		>
 			<div class="split-copy">
+				{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 				<h2>{title}</h2>
-				{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+				{
+					singleLine ? (
+						<dl class="spec-list">
+							{paragraphs.map((line) => {
+								const splitAt = line.indexOf(":");
+								if (splitAt > 0) {
+									return (
+										<div>
+											<dt>{line.slice(0, splitAt).trim()}</dt>
+											<dd>{line.slice(splitAt + 1).trim()}</dd>
+										</div>
+									);
+								}
+								return (
+									<div>
+										<dt>{line}</dt>
+									</div>
+								);
+							})}
+						</dl>
+					) : (
+						paragraphs.map((paragraph) => (
+							<p class={specRows.length > 0 ? "spec-lead" : undefined}>{paragraph}</p>
+						))
+					)
+				}
+				{
+					specRows.length > 0 && (
+						<dl class="spec-list">
+							{specRows.map((row) => (
+								<div>
+									<dt>{row.label}</dt>
+									<dd>{row.value}</dd>
+								</div>
+							))}
+						</dl>
+					)
+				}
 				{features && features.length > 0 && <FeatureList items={features} />}
 			</div>
 			{
 				image ? (
-					<figure class="split-media">
-						<img
-							src={image.src}
-							alt={image.alt}
-							width={image.width}
-							height={image.height}
-							loading="lazy"
-						/>
-					</figure>
+					<Photo
+						src={image.src}
+						alt={image.alt}
+						width={image.width}
+						height={image.height}
+						ratio={ratio}
+						loading="lazy"
+					/>
 				) : (
 					<div class="split-aside">
 						<slot />

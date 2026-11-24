@@ -14,14 +14,14 @@ import {
 	crewAlt,
 	crewCaption,
 	filled,
-	machineFacts,
+	machineSpecs,
 	trustStats,
 	visibleReviews,
 } from "../data/about";
 
 const caption = crewCaption(about.owners);
 const crewPhoto = { ...about.crewImage, alt: crewAlt(about.owners, about.crewImage.alt) };
-const facts = machineFacts();
+const specs = machineSpecs();
 const reviews = visibleReviews();
 const googleUrl = filled(about.google.url) ? about.google.url : "";
 const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
@@ -41,29 +41,35 @@ const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 		sideImage={crewPhoto}
 		sideRatio="portrait"
 		sideCaption={caption ?? undefined}
-	/>
-	<TrustStrip items={trustStats()} />
+	>
+		<TrustStrip slot="mid" embedded items={trustStats()} />
+	</PageHero>
 	<section class="band band-surface">
-		<Container class="band-copy">
+		<Container class="band-copy" reveal>
+			<p class="eyebrow">{about.howWeWork.title}</p>
 			<h2>{about.howWeWork.title}</h2>
-			<FeatureList items={about.howWeWork.steps} />
+			<FeatureList variant="cards" items={about.howWeWork.steps} />
 			{about.howWeWork.note.trim() && <p class="band-note">{about.howWeWork.note}</p>}
 		</Container>
 	</section>
 	{
-		(about.equipment.image || facts.length > 0) && (
+		(about.equipment.image || filled(about.equipment.note) || specs.length > 0) && (
 			<SplitSection
 				title={about.machineTitle}
-				body={facts}
+				body={filled(about.equipment.note) ? about.equipment.note : undefined}
+				specs={specs}
 				image={about.equipment.image ?? undefined}
 				imageSide="left"
+				columns="image-heavy"
 			/>
 		)
 	}
+	<CtaStrip layout="card" title={about.walkthroughTitle} href={about.ctaHref} label={about.walkthroughLabel} />
 	{
 		(reviews.length > 0 || googleUrl) && (
 			<section class="band band-surface">
-				<Container class="band-copy">
+				<Container class="band-copy" reveal>
+					<p class="eyebrow">{about.reviewsTitle}</p>
 					<h2>{about.reviewsTitle}</h2>
 					{reviews.length > 0 && (
 						<ul class="review-cards">
@@ -86,7 +92,6 @@ const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 			</section>
 		)
 	}
-	<CtaStrip title={about.walkthroughTitle} href={about.ctaHref} label={about.walkthroughLabel} />
 	<ClosingCta />
 	<MobileContactBar callHref={aboutPhone.href} textHref={textHref} quoteHref={about.ctaHref} />
 </BaseLayout>

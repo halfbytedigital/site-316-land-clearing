@@ -1,12 +1,14 @@
 ---
 import { site } from "../data/site";
+import Container from "./sections/Container.astro";
 import SocialLinks from "./SocialLinks.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<div class="wrap footer-grid">
+	<Container>
+	<div class="footer-grid">
 		<div>
 			<p class="footer-name">{site.name}</p>
 			<p class="footer-partner">{site.partnerName}</p>
@@ -22,4 +24,5 @@ const year = new Date().getFullYear();
 		</div>
 	</div>
 	<p class="footer-base">&copy; {year} {site.footerCredit}</p>
+	</Container>
 </footer>

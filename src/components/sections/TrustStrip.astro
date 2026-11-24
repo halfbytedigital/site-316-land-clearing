@@ -3,16 +3,17 @@ import Container from "./Container.astro";
 
 interface Props {
 	items: { value: string; label?: string }[];
+	embedded?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, embedded = false } = Astro.props;
 const stats = items.filter((item) => item.value.trim());
 ---
 
 {
-	stats.length > 0 && (
-		<section class="trust-strip" aria-label="Company facts">
-			<Container>
+	stats.length > 0 &&
+		(embedded ? (
+			<div class="trust-strip" role="region" aria-label="Company facts">
 				<ul>
 					{stats.map((item) => (
 						<li>
@@ -21,7 +22,19 @@ const stats = items.filter((item) => item.value.trim());
 						</li>
 					))}
 				</ul>
-			</Container>
-		</section>
-	)
+			</div>
+		) : (
+			<section class="trust-strip" aria-label="Company facts">
+				<Container>
+					<ul>
+						{stats.map((item) => (
+							<li>
+								<strong>{item.value}</strong>
+								{item.label?.trim() && <span>{item.label}</span>}
+							</li>
+						))}
+					</ul>
+				</Container>
+			</section>
+		))
 }
