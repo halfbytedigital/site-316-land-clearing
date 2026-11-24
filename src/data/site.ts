@@ -6,10 +6,13 @@
 export type SiteImage = {
 	src: string;
 	alt: string;
+	width: number;
+	height: number;
 	fit?: "contain";
 };
 
 export type SiteService = {
+	id: string;
 	title: string;
 	summary: string;
 	description: string;
@@ -23,13 +26,9 @@ export type SitePoint = {
 	description: string;
 };
 
-export type SiteGalleryItem = {
-	caption: string;
-	image: SiteImage;
-};
-
 export type SiteComparison = {
 	label: string;
+	caption: string;
 	before: SiteImage;
 	after: SiteImage;
 };
@@ -52,6 +51,7 @@ export type SiteColors = {
 
 export const site = {
 	name: "316 Land Clearing",
+	url: "https://www.316landclearing.com",
 	wordmark: {
 		lead: "316",
 		accent: "Land Clearing",
@@ -69,10 +69,13 @@ export const site = {
 	tagline:
 		"Land clearing and forestry mulching on slopes up to 65 degrees, within 100 miles of Chattanooga.",
 	primaryCta: "Schedule a Job",
+	primaryCtaShort: "Book",
 	logo: "/images/logo.jpg",
 	heroImage: {
-		src: "/images/hero-dawn.jpg",
-		alt: "A forestry mulcher on a fog-covered ridge at dawn",
+		src: "/images/hero-fog.jpg",
+		alt: "Morning fog in a stand of pines",
+		width: 1920,
+		height: 1440,
 	},
 	highlight: {
 		stat: "65°",
@@ -83,6 +86,8 @@ export const site = {
 		image: {
 			src: "/images/strip-4.jpg",
 			alt: "A tracked mulcher working a steep slope beside a house",
+			width: 1200,
+			height: 801,
 		},
 	},
 	servicesHeading: "One machine, six ways to open up your property.",
@@ -90,77 +95,95 @@ export const site = {
 		title: "What we clear",
 		lede: "Clearing tomorrow's landscapes today, from a quarter acre to a whole ridge.",
 		image: {
-			src: "/images/about-4.jpg",
-			alt: "A mulcher clearing a commercial lot beside a road",
+			src: "/images/woods-mulcher.jpg",
+			alt: "A tracked mulcher cutting brush on a wooded slope",
+			width: 1920,
+			height: 1281,
 		},
 	},
 	services: [
 		{
+			id: "forestry-mulching",
 			title: "Forestry mulching",
 			summary:
 				"Trees, brush and vines ground to mulch right where they stand. No burn piles, no hauling.",
 			description:
 				"A tracked mulcher grinds standing trees, brush and vines into a layer of mulch on the spot. One machine, one pass, no burn piles and no debris to haul away.",
 			linkLabel: "How mulching works",
-			href: "/services",
+			href: "/services#forestry-mulching",
 			image: {
 				src: "/images/home-a.jpg",
 				alt: "A Kubota tracked mulcher parked in a stand of pines",
+				width: 1350,
+				height: 1800,
 			},
 		},
 		{
+			id: "underbrush-clearing",
 			title: "Underbrush clearing",
 			summary:
 				"Take back overgrown lots and tree lines while the trees you want to keep stay standing.",
 			description:
 				"Overgrown lots, fence lines and tree lines opened up while the trees worth keeping stay standing.",
 			linkLabel: "See services",
-			href: "/services",
+			href: "/services#underbrush-clearing",
 			image: {
 				src: "/images/action.jpg",
 				alt: "A pine stand with undergrowth and morning light",
+				width: 1800,
+				height: 1350,
 			},
 		},
 		{
+			id: "new-construction-site-prep",
 			title: "New construction site prep",
 			summary:
 				"A cleared, workable pad for builders and homeowners, ready for the surveyor and the excavator.",
 			description:
 				"Cleared and workable ground for homes and outbuildings, ready for the surveyor and the excavator.",
 			linkLabel: "See services",
-			href: "/services",
+			href: "/services#new-construction-site-prep",
 			image: {
 				src: "/images/about-2.jpg",
 				alt: "A mulcher working the slope beside a hillside house",
+				width: 1800,
+				height: 1201,
 			},
 		},
 		{
+			id: "commercial-site-prep",
 			title: "Commercial site prep",
 			summary:
 				"Acreage opened up on schedule for developers, contractors and property managers.",
 			description:
 				"Larger acreage opened on schedule for developers, contractors and property managers.",
 			linkLabel: "See services",
-			href: "/services",
+			href: "/services#commercial-site-prep",
 			image: {
-				src: "/images/about-4.jpg",
-				alt: "Crew and equipment clearing a commercial roadside lot",
+				src: "/images/home-b.jpg",
+				alt: "A mulcher on a steep ridge with a river and bluffs behind it",
+				width: 1800,
+				height: 1200,
 			},
 		},
 		{
+			id: "right-of-way-clearing",
 			title: "Right-of-way clearing",
 			summary:
 				"Utility corridors, fence lines and access roads cut back and kept maintainable.",
 			description:
 				"Utility corridors, easements and access roads cut back and kept maintainable, including brow clearing on steep banks.",
 			linkLabel: "See services",
-			href: "/services",
+			href: "/services#right-of-way-clearing",
 			image: {
 				src: "/images/home-b.jpg",
 				alt: "A mulcher on a steep ridge with a river and bluffs behind it",
+				width: 1800,
+				height: 1200,
 			},
 		},
 		{
+			id: "stump-grinding-and-removal",
 			title: "Stump grinding and removal",
 			summary: "Handled by our sister company, Scenic City Stump Grinding.",
 			description: "Handled by our sister company, Scenic City Stump Grinding.",
@@ -169,6 +192,8 @@ export const site = {
 			image: {
 				src: "/images/about-3.jpg",
 				alt: "Scenic City Stump Grinding logo",
+				width: 1800,
+				height: 1346,
 				fit: "contain",
 			},
 		},
@@ -207,112 +232,25 @@ export const site = {
 		},
 	] satisfies SitePoint[],
 	galleryHeading: "Cleared, mulched and left looking like land again.",
-	galleryIntro: "Drag the line. Six real jobs, before and after the mulcher.",
+	galleryIntro: "Drag the line. One real job, before and after the mulcher.",
 	comparisons: [
 		{
 			label: "Pines",
+			caption: "Overgrown pines to open ground",
 			before: {
 				src: "/images/pines-before.jpg",
 				alt: "Dense scrub crowding tall pines",
+				width: 1900,
+				height: 950,
 			},
 			after: {
 				src: "/images/pines-after.jpg",
 				alt: "Pines standing in open, mulched ground",
-			},
-		},
-		{
-			label: "Foggy flatwoods",
-			before: {
-				src: "/images/action.jpg",
-				alt: "A foggy pine stand before the understory is opened",
-			},
-			after: {
-				src: "/images/strip-3.jpg",
-				alt: "An opened pine stand with the mulcher parked in the clearing",
-			},
-		},
-		{
-			label: "Open field",
-			before: {
-				src: "/images/about-1.jpg",
-				alt: "A mulcher starting into thick woods on a slope",
-			},
-			after: {
-				src: "/images/strip-1.jpg",
-				alt: "A mulcher on an opened ridge above the river",
-			},
-		},
-		{
-			label: "Vine-choked lot",
-			before: {
-				src: "/images/about-1.jpg",
-				alt: "Brush and vines around trees on a wooded slope",
-			},
-			after: {
-				src: "/images/strip-4.jpg",
-				alt: "A homesite slope after the brush has been mulched",
-			},
-		},
-		{
-			label: "Pine and scrub",
-			before: {
-				src: "/images/pines-before.jpg",
-				alt: "Scrub grown up under a pine stand",
-			},
-			after: {
-				src: "/images/strip-3.jpg",
-				alt: "Pines left standing after the scrub is cleared",
-			},
-		},
-		{
-			label: "Wooded tract",
-			before: {
-				src: "/images/action.jpg",
-				alt: "A wooded tract with dense growth between the trunks",
-			},
-			after: {
-				src: "/images/strip-3.jpg",
-				alt: "A mulcher in an opened pine stand",
+				width: 1900,
+				height: 950,
 			},
 		},
 	] satisfies SiteComparison[],
-	jobStrip: [
-		{
-			caption: "Overgrown to open",
-			image: {
-				src: "/images/strip-1.jpg",
-				alt: "A mulcher on a cleared ridge above the river",
-			},
-		},
-		{
-			caption: "Dense growth, one pass",
-			image: {
-				src: "/images/strip-2.jpg",
-				alt: "A mulcher chewing through growth on a commercial lot",
-			},
-		},
-		{
-			caption: "Sixty-five degrees",
-			image: {
-				src: "/images/strip-4.jpg",
-				alt: "A mulcher working a steep slope beside a house",
-			},
-		},
-		{
-			caption: "Selective clearing",
-			image: {
-				src: "/images/about-2.jpg",
-				alt: "A homesite cleared while mature trees stay standing",
-			},
-		},
-		{
-			caption: "Mulch left as ground cover",
-			image: {
-				src: "/images/strip-3.jpg",
-				alt: "Mulched ground under a stand of pines",
-			},
-		},
-	] satisfies SiteGalleryItem[],
 	benefitsHeading: "Clearing land is how you keep it safe.",
 	benefits: [
 		{
@@ -351,10 +289,6 @@ export const site = {
 		body: "Stumps left behind by a removal, a storm or a clearing job. We grind them below grade, in open fields and tight backyards alike.",
 		linkLabel: "Visit Scenic City Stump Grinding",
 		href: "/stump-grinding",
-		image: {
-			src: "/images/stump-yard.jpg",
-			alt: "A stump grinder cutting a large stump in a backyard",
-		},
 	},
 	cta: {
 		title: "Tell us about your land.",
@@ -362,10 +296,12 @@ export const site = {
 	},
 	about: {
 		title: "Your vision. Our passion.",
-		lede: "316 Land Clearing is the tri-state area's foremost provider of land clearing and forestry mulching, built around equipment that works slopes up to sixty-five degrees.",
+		lede: "316 Land Clearing is the tri-state area's foremost provider of land clearing and forestry mulching, built around equipment that works slopes up to 65°.",
 		image: {
 			src: "/images/team.jpg",
 			alt: "The 316 Land Clearing crew standing in a field",
+			width: 1200,
+			height: 1800,
 		},
 		sections: [
 			{
@@ -412,12 +348,20 @@ export const site = {
 		image: {
 			src: "/images/area.jpg",
 			alt: "Map of the Southeast with a circle around Chattanooga",
+			width: 1800,
+			height: 949,
 		},
 	},
 	stump: {
 		eyebrow: "A 316 Land Clearing company",
 		title: "Scenic City Stump Grinding",
 		lede: "Stumps ground out of yards, fields and hillsides around Chattanooga, by the same crew that clears the land around them.",
+		image: {
+			src: "/images/about-1.jpg",
+			alt: "A tracked mulcher working through brush on a wooded slope",
+			width: 1800,
+			height: 1201,
+		},
 		quoteLabel: "Get a stump quote",
 		heading: "The stump is gone. The yard is yours again.",
 		points: [

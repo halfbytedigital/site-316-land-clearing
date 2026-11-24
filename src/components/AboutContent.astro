@@ -3,23 +3,30 @@ import { site } from "../data/site";
 ---
 
 <section class="page-section">
-	<div class="wrap stack">
-		<div>
-			<h1 class="block-title">{site.about.title}</h1>
-			<p class="lede">{site.about.lede}</p>
+	<div class="wrap about-layout">
+		<div class="about-copy">
+			<div>
+				<h1 class="block-title">{site.about.title}</h1>
+				<p class="lede">{site.about.lede}</p>
+			</div>
+			{
+				site.about.sections.map((section) => (
+					<div class="prose">
+						<h2 class="block-title">{section.title}</h2>
+						{section.body.map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
+					</div>
+				))
+			}
 		</div>
-		{
-			site.about.sections.map((section) => (
-				<div class="prose">
-					<h2 class="block-title">{section.title}</h2>
-					{section.body.map((paragraph) => (
-						<p>{paragraph}</p>
-					))}
-				</div>
-			))
-		}
 		<figure class="crew-photo">
-			<img src={site.about.image.src} alt={site.about.image.alt} />
+			<img
+				src={site.about.image.src}
+				alt={site.about.image.alt}
+				width={site.about.image.width}
+				height={site.about.image.height}
+			/>
 		</figure>
 	</div>
 </section>

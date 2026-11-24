@@ -4,7 +4,12 @@ import { site } from "../data/site";
 
 <section class="hero">
 	<div class="hero-media">
-		<img src={site.heroImage.src} alt={site.heroImage.alt} />
+		<img
+			src={site.heroImage.src}
+			alt={site.heroImage.alt}
+			width={site.heroImage.width}
+			height={site.heroImage.height}
+		/>
 	</div>
 	<div class="hero-copy">
 		<p class="kicker">{site.eyebrow}</p>

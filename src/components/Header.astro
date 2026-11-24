@@ -18,7 +18,10 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 				))
 			}
 		</nav>
-		<a class="btn header-cta" href="/contact">{site.primaryCta}</a>
+		<a class="btn header-cta" href="/contact" aria-label={site.primaryCta}>
+			<span class="cta-full">{site.primaryCta}</span>
+			<span class="cta-short">{site.primaryCtaShort}</span>
+		</a>
 		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
 			Menu
 		</button>

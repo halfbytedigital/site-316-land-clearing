@@ -5,7 +5,12 @@ import Partner from "./Partner.astro";
 
 <section class="page-hero">
 	<div class="page-hero-media">
-		<img src={site.servicesPage.image.src} alt={site.servicesPage.image.alt} />
+		<img
+			src={site.servicesPage.image.src}
+			alt={site.servicesPage.image.alt}
+			width={site.servicesPage.image.width}
+			height={site.servicesPage.image.height}
+		/>
 	</div>
 	<div class="page-hero-copy">
 		<h1>{site.servicesPage.title}</h1>
@@ -17,7 +22,7 @@ import Partner from "./Partner.astro";
 		<ol class="service-rows">
 			{
 				site.services.map((service, index) => (
-					<li class="service-row">
+					<li class="service-row" id={service.id}>
 						<span class="num">{String(index + 1).padStart(2, "0")}</span>
 						<h2>{service.title}</h2>
 						<p>{service.description}</p>

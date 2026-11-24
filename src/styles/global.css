@@ -8,10 +8,12 @@
 
 html {
 	scroll-behavior: smooth;
+	overflow-x: clip;
 }
 
 body {
 	margin: 0;
+	overflow-x: clip;
 	font-family: Barlow, "Avenir Next", "Segoe UI", system-ui, sans-serif;
 	font-size: 1rem;
 	line-height: 1.5;
@@ -86,6 +88,7 @@ select {
 
 .wrap {
 	width: min(100% - 2rem, 84rem);
+	min-width: 0;
 	margin-inline: auto;
 }
 
@@ -143,11 +146,12 @@ select {
 }
 
 .header-cta {
-	display: none;
+	display: inline-flex;
+	flex: none;
 }
 
-.site-header.nav-open .header-cta {
-	display: inline-flex;
+.cta-short {
+	display: none;
 }
 
 .menu-toggle {
@@ -168,11 +172,13 @@ select {
 	height: auto;
 	min-height: 4rem;
 	flex-wrap: wrap;
+	align-items: center;
 	padding-block: 0.7rem;
 }
 
 .site-header.nav-open .nav-pill {
 	display: flex;
+	flex: 1 0 100%;
 	flex-direction: column;
 	align-items: flex-start;
 	order: 3;
@@ -571,17 +577,31 @@ select {
 }
 
 .photo-strip {
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: 72%;
+	display: flex;
 	gap: 0.75rem;
+	max-width: 100%;
 	margin-top: 1.6rem;
 	overflow-x: auto;
 	padding-bottom: 0.3rem;
 }
 
-.photo-strip figure {
-	margin: 0;
+.photo-strip li {
+	flex: 0 0 14rem;
+}
+
+.photo-strip button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.photo-strip button[aria-pressed="true"] .strip-caption {
+	color: var(--color-primary);
 }
 
 .strip-shot {
@@ -607,7 +627,8 @@ select {
 	line-height: 1;
 }
 
-.photo-strip figcaption {
+.strip-caption {
+	display: block;
 	margin-top: 0.4rem;
 	font-family: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
 	font-size: 1.15rem;
@@ -761,16 +782,39 @@ select {
 	gap: 2.4rem;
 }
 
-.crew-photo {
-	margin-top: 1.4rem;
-	max-width: 28rem;
+.about-layout,
+.stump-layout {
+	display: grid;
+	gap: 2rem;
+	align-items: start;
+}
+
+.about-copy,
+.stump-layout > div {
+	display: grid;
+	gap: 2rem;
+	min-width: 0;
+	align-content: start;
+}
+
+.crew-photo,
+.stump-photo {
+	margin: 0;
+}
+
+.crew-photo img,
+.stump-photo img {
+	width: 100%;
+	object-fit: cover;
 }
 
 .crew-photo img {
-	width: 100%;
 	aspect-ratio: 3 / 4;
-	object-fit: cover;
 	object-position: center top;
+}
+
+.stump-photo img {
+	aspect-ratio: 4 / 3;
 }
 
 .service-rows {
@@ -783,6 +827,7 @@ select {
 	gap: 0.35rem 1.2rem;
 	padding: 1.6rem 0;
 	border-top: 1px solid var(--color-line);
+	scroll-margin-top: 5.5rem;
 }
 
 .service-row:last-child {
@@ -1065,21 +1110,20 @@ select {
 
 	.highlight,
 	.benefit-layout,
-	.partner-grid,
 	.contact-layout,
 	.split {
 		grid-template-columns: 1fr 1fr;
 		gap: 4rem;
 	}
 
-	.highlight-photo {
-		aspect-ratio: 5 / 4;
+	.about-layout,
+	.stump-layout {
+		grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+		gap: 4rem;
 	}
 
-	.photo-strip {
-		grid-auto-flow: unset;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		overflow: visible;
+	.highlight-photo {
+		aspect-ratio: 5 / 4;
 	}
 
 	.rule-grid {
@@ -1100,6 +1144,32 @@ select {
 		grid-template-columns: 1.4fr 1fr 1fr;
 	}
 
+}
+
+@media (max-width: 30rem) {
+	.wordmark {
+		font-size: 1.15rem;
+		letter-spacing: 0;
+	}
+
+	.header-bar {
+		gap: 0.4rem;
+	}
+
+	.cta-full {
+		display: none;
+	}
+
+	.cta-short {
+		display: inline;
+	}
+
+	.header-cta,
+	.menu-toggle {
+		flex: none;
+		min-height: 2.25rem;
+		padding-inline: 0.65rem;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

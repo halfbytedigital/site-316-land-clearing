@@ -10,8 +10,22 @@ const first = site.comparisons[0];
 		<p class="lede">{site.galleryIntro}</p>
 		<div class="compare" data-compare>
 			<div class="compare-frame">
-				<img data-after src={first.after.src} alt={first.after.alt} />
-				<img data-before src={first.before.src} alt={first.before.alt} />
+				<img
+					data-after
+					src={first.after.src}
+					alt={first.after.alt}
+					width={first.after.width}
+					height={first.after.height}
+					loading="lazy"
+				/>
+				<img
+					data-before
+					src={first.before.src}
+					alt={first.before.alt}
+					width={first.before.width}
+					height={first.before.height}
+					loading="lazy"
+				/>
 				<div class="compare-bar" data-bar><span></span></div>
 				<span class="compare-chip before">Before</span>
 				<span class="compare-chip after">After</span>
@@ -30,6 +44,7 @@ const first = site.comparisons[0];
 						<button
 							type="button"
 							data-tab
+							data-index={index}
 							data-before-src={job.before.src}
 							data-after-src={job.after.src}
 							data-before-alt={job.before.alt}
@@ -44,15 +59,30 @@ const first = site.comparisons[0];
 		</div>
 		<ul class="photo-strip">
 			{
-				site.jobStrip.map((item, index) => (
+				site.comparisons.map((job, index) => (
 					<li>
-						<figure>
-							<div class="strip-shot">
-								<img src={item.image.src} alt={item.image.alt} />
+						<button
+							type="button"
+							data-tab
+							data-index={index}
+							data-before-src={job.before.src}
+							data-after-src={job.after.src}
+							data-before-alt={job.before.alt}
+							data-after-alt={job.after.alt}
+							aria-pressed={index === 0 ? "true" : "false"}
+						>
+							<span class="strip-shot">
+								<img
+									src={job.after.src}
+									alt={job.after.alt}
+									width={job.after.width}
+									height={job.after.height}
+									loading="lazy"
+								/>
 								<span>{String(index + 1).padStart(2, "0")}</span>
-							</div>
-							<figcaption>{item.caption}</figcaption>
-						</figure>
+							</span>
+							<span class="strip-caption">{job.caption}</span>
+						</button>
 					</li>
 				))
 			}
@@ -79,6 +109,27 @@ const first = site.comparisons[0];
 			}
 		};
 
+		const selectJob = (tab: HTMLButtonElement) => {
+			const index = tab.dataset.index;
+			for (const item of tabs) {
+				if (item instanceof HTMLButtonElement) {
+					item.setAttribute("aria-pressed", item.dataset.index === index ? "true" : "false");
+				}
+			}
+			if (before instanceof HTMLImageElement) {
+				before.src = tab.dataset.beforeSrc ?? "";
+				before.alt = tab.dataset.beforeAlt ?? "";
+			}
+			if (after instanceof HTMLImageElement) {
+				after.src = tab.dataset.afterSrc ?? "";
+				after.alt = tab.dataset.afterAlt ?? "";
+			}
+			if (range instanceof HTMLInputElement) {
+				range.value = "50";
+				setPosition("50");
+			}
+		};
+
 		if (range instanceof HTMLInputElement) {
 			range.addEventListener("input", () => setPosition(range.value));
 			setPosition(range.value);
@@ -86,24 +137,7 @@ const first = site.comparisons[0];
 
 		for (const tab of tabs) {
 			if (!(tab instanceof HTMLButtonElement)) continue;
-			tab.addEventListener("click", () => {
-				for (const item of tabs) {
-					if (item instanceof HTMLButtonElement) item.setAttribute("aria-pressed", "false");
-				}
-				tab.setAttribute("aria-pressed", "true");
-				if (before instanceof HTMLImageElement) {
-					before.src = tab.dataset.beforeSrc ?? "";
-					before.alt = tab.dataset.beforeAlt ?? "";
-				}
-				if (after instanceof HTMLImageElement) {
-					after.src = tab.dataset.afterSrc ?? "";
-					after.alt = tab.dataset.afterAlt ?? "";
-				}
-				if (range instanceof HTMLInputElement) {
-					range.value = "50";
-					setPosition("50");
-				}
-			});
+			tab.addEventListener("click", () => selectJob(tab));
 		}
 	}
 </script>

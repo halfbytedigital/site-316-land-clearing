@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import SocialLinks from "./SocialLinks.astro";
 ---
 
 <div class="contact-facts">
@@ -7,9 +8,5 @@ import { site } from "../data/site";
 	<p class="kicker" style="margin-top: 1.5rem">{site.contact.talkTitle}</p>
 	<a class="phone-display" href={site.phone.href}>{site.phone.display}</a>
 	<p class="muted">{site.contact.note}</p>
-	<div class="social">
-		{site.social.map((link) => (
-			<a href={link.href} rel="noreferrer">{link.label}</a>
-		))}
-	</div>
+	<SocialLinks />
 </div>

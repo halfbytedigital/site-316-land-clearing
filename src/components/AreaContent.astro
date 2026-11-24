@@ -16,7 +16,13 @@ import { site } from "../data/site";
 			</ul>
 		</div>
 		<figure class="area-map">
-			<img src={site.area.image.src} alt={site.area.image.alt} />
+			<img
+				src={site.area.image.src}
+				alt={site.area.image.alt}
+				width={site.area.image.width}
+				height={site.area.image.height}
+				loading="lazy"
+			/>
 		</figure>
 	</div>
 </section>

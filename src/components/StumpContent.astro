@@ -3,7 +3,7 @@ import { site } from "../data/site";
 ---
 
 <section class="page-section">
-	<div class="wrap stack">
+	<div class="wrap stump-layout">
 		<div>
 			<p class="kicker">{site.stump.eyebrow}</p>
 			<h1 class="block-title">{site.stump.title}</h1>
@@ -11,10 +11,8 @@ import { site } from "../data/site";
 			<div class="actions">
 				<a class="btn" href="/contact">{site.stump.quoteLabel}</a>
 			</div>
-		</div>
-		<div>
 			<h2 class="block-title">{site.stump.heading}</h2>
-			<ul class="benefit-list" style="margin-top: 1.5rem">
+			<ul class="benefit-list">
 				{
 					site.stump.points.map((point) => (
 						<li>
@@ -24,12 +22,18 @@ import { site } from "../data/site";
 					))
 				}
 			</ul>
-		</div>
-		<div>
 			<h2 class="block-title">{site.stump.crossTitle}</h2>
 			<div class="actions">
 				<a class="btn btn-outline" href={site.stump.crossHref}>{site.stump.crossLabel}</a>
 			</div>
 		</div>
+		<figure class="stump-photo">
+			<img
+				src={site.stump.image.src}
+				alt={site.stump.image.alt}
+				width={site.stump.image.width}
+				height={site.stump.image.height}
+			/>
+		</figure>
 	</div>
 </section>
