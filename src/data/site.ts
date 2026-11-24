@@ -38,6 +38,13 @@ export type SiteNavLink = {
 	href: string;
 };
 
+export type SiteReview = {
+	name: string;
+	rating: number;
+	source: string;
+	text: string;
+};
+
 export type SiteColors = {
 	primary: string;
 	onPrimary: string;
@@ -312,9 +319,15 @@ export const site = {
 			height: 949,
 		},
 	},
+	photos: {
+		/** False while the stump photo is the AI stand-in. Set true and fill stump.realImage to swap it. */
+		stumpReal: false,
+	},
+	/** Scenic City reviews. Leave empty to hide the stump-page reviews slot. */
+	scenicReviews: [] as SiteReview[],
 	stump: {
 		documentTitle: "Stump Grinding in Chattanooga, TN | Scenic City Stump Grinding",
-		eyebrow: "A 316 Land Clearing company",
+		eyebrow: "Stumps",
 		title: "Scenic City Stump Grinding",
 		titleLines: ["Scenic City", "Stump", "Grinding"],
 		lede: "Stumps ground out of yards, fields and hillsides around Chattanooga, by the same crew that clears the land around them.",
@@ -324,6 +337,7 @@ export const site = {
 			width: 1152,
 			height: 896,
 		},
+		realImage: null as SiteImage | null,
 		quoteLabel: "Get a stump quote",
 		heading: "The stump is gone. The yard is yours again.",
 		points: [

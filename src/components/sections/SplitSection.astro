@@ -47,6 +47,7 @@ const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.tri
 			class:list={["split-block", align === "start" && "is-start"]}
 			data-image-side={image ? imageSide : "none"}
 			data-columns={image ? columns : "even"}
+			data-solo={!image && !Astro.slots.has("default") ? "" : undefined}
 		>
 			<div class="split-copy">
 				<div data-reveal>
@@ -81,9 +82,11 @@ const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.tri
 						loading="lazy"
 					/>
 				) : (
-					<div class="split-aside">
-						<slot />
-					</div>
+					Astro.slots.has("default") && (
+						<div class="split-aside">
+							<slot />
+						</div>
+					)
 				)
 			}
 		</div>

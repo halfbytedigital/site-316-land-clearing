@@ -69,9 +69,9 @@ const caption = sideCaption?.trim() ?? "";
 					))
 				}
 			</h1>
-			</div>
 			{detail?.trim() && <p class="hero-block-detail">{detail}</p>}
 			{ledes.map((paragraph) => <p class="hero-block-lede">{paragraph}</p>)}
+			</div>
 			{
 				(cta || (secondaryCta?.label && secondaryCta.href)) && (
 					<div class="actions">
