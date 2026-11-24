@@ -14,6 +14,7 @@ interface Props {
 	features?: SitePoint[];
 	specs?: { label: string; value: string }[];
 	columns?: "even" | "image-heavy";
+	eyebrow?: string;
 }
 
 const {
@@ -26,16 +27,19 @@ const {
 	features,
 	specs,
 	columns = "even",
+	eyebrow: eyebrowProp,
 } = Astro.props;
 
 const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
 const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.trim());
-const eyebrow = title
-	.replace(/[?.!,]/g, "")
-	.trim()
-	.split(/\s+/)
-	.slice(0, 3)
-	.join(" ");
+const eyebrow =
+	eyebrowProp?.trim() ||
+	title
+		.replace(/[?.!,]/g, "")
+		.trim()
+		.split(/\s+/)
+		.slice(0, 3)
+		.join(" ");
 const singleLine =
 	paragraphs.length === 1 && !(features && features.length > 0) && specRows.length === 0;
 ---

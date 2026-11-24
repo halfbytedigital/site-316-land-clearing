@@ -8,16 +8,19 @@ interface Props {
 	surface?: boolean;
 	tone?: "default" | "green";
 	layout?: "band" | "card";
+	eyebrow?: string;
 }
 
-const { title, href, label, surface = false, tone = "default", layout = "band" } = Astro.props;
+const { title, href, label, surface = false, tone = "default", layout = "band", eyebrow: eyebrowProp } = Astro.props;
 const lines = Array.isArray(title) ? title : [title];
-const eyebrow = lines[0]
-	.replace(/[?.!,]/g, "")
-	.trim()
-	.split(/\s+/)
-	.slice(0, 3)
-	.join(" ");
+const eyebrow =
+	eyebrowProp?.trim() ||
+	lines[0]
+		.replace(/[?.!,]/g, "")
+		.trim()
+		.split(/\s+/)
+		.slice(0, 3)
+		.join(" ");
 ---
 
 <section

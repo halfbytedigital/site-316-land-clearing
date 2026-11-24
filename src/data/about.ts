@@ -5,16 +5,11 @@ import { site, type SiteImage } from "./site";
  * Null or empty hides that element. Do not invent replacements.
  *
  * TODO(owner): these fields are unknown and stay hidden until you fill them in:
- * - owners: [{ name, role }]
  * - nameMeaning: what "316" means
  * - foundedYear
  * - insured: coverage text
  * - licenses
  * - jobsCompleted
- * - google.rating
- * - google.count
- * - google.url
- * - crew photo alt: name the people once owners are known
  * - story: replace the placeholder with the real first-person account
  */
 
@@ -24,8 +19,10 @@ export type AboutOwner = {
 };
 
 export type AboutReview = {
-	quote: string;
 	name: string;
+	rating: number;
+	source: string;
+	text: string;
 };
 
 export type AboutStat = {
@@ -85,7 +82,7 @@ export const about: AboutPage = {
 		"We started 316 Land Clearing because steep, brushy land around Chattanooga needed a crew that would take the work. We walk the property with you, put the price in writing, and mulch it where it stands. Schedule a walk-through and we will come look at yours.",
 	ctaLabel: "Schedule a walk-through",
 	ctaHref: "/contact",
-	owners: null,
+	owners: [{ name: "Hershel", role: "Owner" }],
 	nameMeaning: null,
 	foundedYear: null,
 	insured: null,
@@ -109,9 +106,9 @@ export const about: AboutPage = {
 	},
 	jobsCompleted: null,
 	google: {
-		rating: null,
-		count: null,
-		url: null,
+		rating: 5.0,
+		count: 2,
+		url: "https://www.google.com/maps?cid=1365339717083446326",
 	},
 	serviceArea: "Up to 100 miles from Chattanooga across Tennessee, Georgia and Alabama",
 	crewImage: {
@@ -134,10 +131,29 @@ export const about: AboutPage = {
 	reviewsTitle: "Reviews",
 	reviews: [
 		{
-			quote:
-				"They did a great job clearing a ton of brush behind our house! Professional, courteous and showed up when they said they would! We will definitely use them again!",
-			name: "Brandi Curtis",
+			name: "Justin Howarth",
+			rating: 5,
+			source: "Google",
+			text: "316 Land Clearing does an excellent job grinding stumps and mulching! I will call them for any relatable needs in the future. Hershel is a great guy to work with, and very fair priced.\n\nHighly recommend!",
 		},
+		{
+			name: "Richard Pursley",
+			rating: 5,
+			source: "Google",
+			text: "Five stars ⭐️⭐️⭐️⭐️⭐️\nHershel is one of the best guys that I’ve been fortunate enough to work with. He and his crew have ground a tone of stumps for us, they are always on time, friendly and respectful, I highly recommend this company!",
+		},
+		{
+			name: "Brandi Curtis",
+			rating: 5,
+			source: "Website",
+			text: "They did a great job clearing a ton of brush behind our house! Professional, courteous and showed up when they said they would! We will definitely use them again!",
+		},
+		// Scenic City Stump Grinding (Google, 5.0 · 42 reviews) — owner approval needed before showing:
+		// { name: "Conner Melear", rating: 5, source: "Google · Scenic City Stump Grinding", text: "Let's start with the word and description, \"phenomenal.\"\n\nHershel, Jesse, and Noah showed up on time with all the equipment necessary to remove a pretty sketchy and \"fun\" stump and root system.\n\nGiven that it had a huge fence right beside it and concrete underneath and throughout, it was a job to handle with precision and accuracy, and they had no hesitation or issues removing it.\n\nThey even came out on a Saturday when they found out our contractor was going to start our new building and landscaping project the following Monday.\n\nThis company is very professional, and I'd highly recommend their services to anyone who needs something similar done on their property." },
+		// { name: "Bryce DeLozier", rating: 5, source: "Google · Scenic City Stump Grinding", text: "Honest folks, fair price!\n\nGreat job done by Scenic City Stump Grinding! They did a great job giving me the blank canvas I wanted so I can begin designing my front yard." },
+		// { name: "Laura Trotter", rating: 5, source: "Google · Scenic City Stump Grinding", text: "Herschel came out and worked hard getting my stump grinding done. It was a rather large poplar tree stump. Very nice and polite man. I would recommend him to help you with all your stump grinding needs." },
+		// { name: "Christopher Ballard", rating: 5, source: "Google · Scenic City Stump Grinding", text: "These guys are the ONLY company you need to call! Josh and his team did a great job bush hogging. They mowed down and mulched all the small brush and trees opening up the back yard.  Fair pricing, and amazing results." },
+		// { name: "Keith Fletcher", rating: 5, source: "Google · Scenic City Stump Grinding", text: "It's a really great service and very friendly. Their machine got rid of a large stump for me, and they were in and out very fast. I'll definitely recommend them to anyone in the area!" },
 	],
 	walkthroughTitle: ["Not sure what your land needs?", "We'll walk it with you."],
 	walkthroughLabel: "Schedule a walk-through",
@@ -169,12 +185,6 @@ export function trustStats(page: AboutPage = about): AboutStat[] {
 	if (page.jobsCompleted != null) {
 		stats.push({ value: String(page.jobsCompleted), label: "Jobs completed" });
 	}
-	if (page.google.rating != null && page.google.count != null) {
-		stats.push({
-			value: String(page.google.rating),
-			label: `${page.google.count} Google reviews`,
-		});
-	}
 	if (filled(page.insured)) stats.push({ value: "Insured", label: page.insured });
 	if (page.licenses?.some((license) => filled(license))) {
 		stats.push({
@@ -204,7 +214,11 @@ export function machineSpecs(page: AboutPage = about): MachineSpec[] {
 
 export function visibleReviews(page: AboutPage = about): AboutReview[] {
 	return page.reviews
-		.filter((review) => filled(review.quote))
-		.slice(0, 3)
-		.map((review) => ({ quote: review.quote.trim(), name: review.name.trim() }));
+		.filter((review) => filled(review.text) && filled(review.name))
+		.map((review) => ({
+			name: review.name.trim(),
+			rating: review.rating,
+			source: review.source.trim(),
+			text: review.text.trim(),
+		}));
 }
