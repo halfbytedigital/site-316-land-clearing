@@ -7,10 +7,15 @@ interface Props {
 	eyebrow?: string;
 	title: string | string[];
 	accentLine?: number;
-	lede?: string;
+	detail?: string;
+	lede?: string | string[];
 	cta?: { label: string; href: string };
+	secondaryCta?: { label: string; href: string };
 	image?: SiteImage;
 	sideImage?: SiteImage;
+	sideRatio?: "landscape" | "portrait";
+	sideCaption?: string;
+	split?: boolean;
 }
 
 const {
@@ -18,16 +23,30 @@ const {
 	eyebrow,
 	title,
 	accentLine,
+	detail,
 	lede,
 	cta,
+	secondaryCta,
 	image,
 	sideImage,
+	sideRatio = "landscape",
+	sideCaption,
+	split = false,
 } = Astro.props;
 
 const lines = Array.isArray(title) ? title : [title];
+const ledes = (Array.isArray(lede) ? lede : lede ? [lede] : []).filter((paragraph) => paragraph.trim());
+const caption = sideCaption?.trim() ?? "";
+const ratio = sideRatio === "portrait" ? "4 / 5" : "4 / 3";
 ---
 
-<section class:list={["hero-block", `is-${variant}`, { "has-side": Boolean(sideImage) }]}>
+<section
+	class:list={[
+		"hero-block",
+		`is-${variant}`,
+		{ "has-side": Boolean(sideImage), "is-split": split && Boolean(sideImage) },
+	]}
+>
 	{
 		variant === "image" && image && (
 			<div class="hero-block-media">
@@ -38,13 +57,16 @@ const lines = Array.isArray(title) ? title : [title];
 	<Container class="hero-block-inner">
 		{
 			sideImage && (
-				<figure class="hero-block-side">
-					<img
-						src={sideImage.src}
-						alt={sideImage.alt}
-						width={sideImage.width}
-						height={sideImage.height}
-					/>
+				<figure class="hero-block-side" style={`--side-ratio: ${ratio}`}>
+					<div class="hero-block-frame">
+						<img
+							src={sideImage.src}
+							alt={sideImage.alt}
+							width={sideImage.width}
+							height={sideImage.height}
+						/>
+					</div>
+					{caption && <figcaption>{caption}</figcaption>}
 				</figure>
 			)
 		}
@@ -60,13 +82,21 @@ const lines = Array.isArray(title) ? title : [title];
 					))
 				}
 			</h1>
-			{lede && <p class="hero-block-lede">{lede}</p>}
+			{detail?.trim() && <p class="hero-block-detail">{detail}</p>}
+			{ledes.map((paragraph) => <p class="hero-block-lede">{paragraph}</p>)}
 			{
-				cta && (
+				(cta || (secondaryCta?.label && secondaryCta.href)) && (
 					<div class="actions">
-						<a class="btn" href={cta.href}>
-							{cta.label}
-						</a>
+						{cta && (
+							<a class="btn" href={cta.href}>
+								{cta.label}
+							</a>
+						)}
+						{secondaryCta?.label && secondaryCta.href && (
+							<a class="phone-link" href={secondaryCta.href}>
+								{secondaryCta.label}
+							</a>
+						)}
 					</div>
 				)
 			}

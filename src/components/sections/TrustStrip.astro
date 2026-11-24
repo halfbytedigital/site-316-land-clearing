@@ -1,0 +1,27 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+	items: { value: string; label?: string }[];
+}
+
+const { items } = Astro.props;
+const stats = items.filter((item) => item.value.trim());
+---
+
+{
+	stats.length > 0 && (
+		<section class="trust-strip" aria-label="Company facts">
+			<Container>
+				<ul>
+					{stats.map((item) => (
+						<li>
+							<strong>{item.value}</strong>
+							{item.label?.trim() && <span>{item.label}</span>}
+						</li>
+					))}
+				</ul>
+			</Container>
+		</section>
+	)
+}

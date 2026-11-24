@@ -1,25 +1,92 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/sections/PageHero.astro";
+import TrustStrip from "../components/sections/TrustStrip.astro";
+import Container from "../components/sections/Container.astro";
+import FeatureList from "../components/sections/FeatureList.astro";
 import SplitSection from "../components/sections/SplitSection.astro";
+import CtaStrip from "../components/sections/CtaStrip.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
-import { site } from "../data/site";
+import MobileContactBar from "../components/sections/MobileContactBar.astro";
+import {
+	about,
+	aboutPhone,
+	crewAlt,
+	crewCaption,
+	filled,
+	machineFacts,
+	trustStats,
+	visibleReviews,
+} from "../data/about";
 
-const [land, safety, crew] = site.about.sections;
+const caption = crewCaption(about.owners);
+const crewPhoto = { ...about.crewImage, alt: crewAlt(about.owners, about.crewImage.alt) };
+const facts = machineFacts();
+const reviews = visibleReviews();
+const googleUrl = filled(about.google.url) ? about.google.url : "";
+const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 ---
 
-<BaseLayout documentTitle={site.about.documentTitle}>
-	<PageHero variant="plain" title={site.about.heroLines} accentLine={1} lede={site.about.lede} />
-	<SplitSection title={land.title} body={land.body} image={site.about.landImage} imageSide="left" />
-	<SplitSection surface title={safety.title}>
-		{safety.body.map((paragraph) => <p>{paragraph}</p>)}
-	</SplitSection>
-	<SplitSection
-		title={crew.title}
-		body={crew.body}
-		image={site.about.image}
-		imageSide="right"
-		ratio="portrait"
+<BaseLayout documentTitle={about.documentTitle} description={about.description}>
+	<PageHero
+		variant="plain"
+		split
+		eyebrow={about.eyebrow}
+		title={about.titleLines}
+		accentLine={about.accentLine}
+		detail={filled(about.nameMeaning) ? about.nameMeaning : undefined}
+		lede={about.story}
+		cta={{ label: about.ctaLabel, href: about.ctaHref }}
+		secondaryCta={{ label: aboutPhone.display, href: aboutPhone.href }}
+		sideImage={crewPhoto}
+		sideRatio="portrait"
+		sideCaption={caption ?? undefined}
 	/>
+	<TrustStrip items={trustStats()} />
+	<section class="band band-surface">
+		<Container class="band-copy">
+			<h2>{about.howWeWork.title}</h2>
+			<FeatureList items={about.howWeWork.steps} />
+			{about.howWeWork.note.trim() && <p class="band-note">{about.howWeWork.note}</p>}
+		</Container>
+	</section>
+	{
+		(about.equipment.image || facts.length > 0) && (
+			<SplitSection
+				title={about.machineTitle}
+				body={facts}
+				image={about.equipment.image ?? undefined}
+				imageSide="left"
+			/>
+		)
+	}
+	{
+		(reviews.length > 0 || googleUrl) && (
+			<section class="band band-surface">
+				<Container class="band-copy">
+					<h2>{about.reviewsTitle}</h2>
+					{reviews.length > 0 && (
+						<ul class="review-cards">
+							{reviews.map((review) => (
+								<li>
+									<blockquote>
+										<p>{review.quote}</p>
+										{filled(review.name) && <footer>{review.name}</footer>}
+									</blockquote>
+								</li>
+							))}
+						</ul>
+					)}
+					{googleUrl && (
+						<a class="review-link" href={googleUrl} rel="noopener noreferrer">
+							See our Google reviews
+						</a>
+					)}
+				</Container>
+			</section>
+		)
+	}
+	<CtaStrip title={about.walkthroughTitle} href={about.ctaHref} label={about.walkthroughLabel} />
 	<ClosingCta />
+	<MobileContactBar callHref={aboutPhone.href} textHref={textHref} quoteHref={about.ctaHref} />
 </BaseLayout>

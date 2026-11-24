@@ -1,0 +1,32 @@
+---
+interface Props {
+	callHref: string;
+	textHref: string;
+	quoteHref?: string;
+}
+
+const { callHref, textHref, quoteHref = "/contact" } = Astro.props;
+---
+
+<nav class="mobile-contact" data-mobile-contact aria-label="Contact">
+	<a href={callHref}>Call</a>
+	<a href={textHref}>Text</a>
+	<a href={quoteHref}>Get a quote</a>
+</nav>
+
+<script>
+	const bar = document.querySelector("[data-mobile-contact]");
+	const footer = document.querySelector(".site-footer");
+	if (bar instanceof HTMLElement && footer) {
+		const place = () => {
+			const narrow = window.matchMedia("(max-width: 767px)").matches;
+			const covering = footer.getBoundingClientRect().top < window.innerHeight - 8;
+			const hidden = !narrow || covering;
+			bar.classList.toggle("is-hidden", hidden);
+			bar.setAttribute("aria-hidden", hidden ? "true" : "false");
+		};
+		place();
+		window.addEventListener("scroll", place, { passive: true });
+		window.addEventListener("resize", place);
+	}
+</script>

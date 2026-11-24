@@ -7,11 +7,13 @@ import Footer from "../components/Footer.astro";
 interface Props {
 	title?: string;
 	documentTitle?: string;
+	description?: string;
 }
 
-const { title, documentTitle: fullTitle } = Astro.props;
+const { title, documentTitle: fullTitle, description } = Astro.props;
 const documentTitle =
 	fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Forestry Mulching in ${site.city}`);
+const metaDescription = description?.trim() || site.tagline;
 const ogImage = new URL(site.heroImage.src, site.url).href;
 const pageUrl = new URL(Astro.url.pathname, site.url).href;
 
@@ -28,9 +30,9 @@ const theme = Object.entries(site.colors)
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={site.tagline} />
+		<meta name="description" content={metaDescription} />
 		<meta property="og:title" content={documentTitle} />
-		<meta property="og:description" content={site.tagline} />
+		<meta property="og:description" content={metaDescription} />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:url" content={pageUrl} />
 		<meta property="og:type" content="website" />

@@ -301,45 +301,6 @@ export const site = {
 		title: "Tell us about your land.",
 		body: "Send the address and a few photos. We will walk it, tell you what the machine can reach, and quote it in writing.",
 	},
-	about: {
-		documentTitle: "About 316 Land Clearing | Chattanooga Forestry Mulching",
-		title: "Your vision. Our passion.",
-		heroLines: ["Your vision.", "Our passion."],
-		lede: "316 Land Clearing is the tri-state area's foremost provider of land clearing and forestry mulching, built around equipment that works slopes up to 65°.",
-		landImage: {
-			src: "/images/strip-4.jpg",
-			alt: "A tracked mulcher working a steep slope beside a house",
-			width: 1200,
-			height: 801,
-		},
-		image: {
-			src: "/images/team.jpg",
-			alt: "The 316 Land Clearing crew standing in a field",
-			width: 1200,
-			height: 1800,
-		},
-		sections: [
-			{
-				title: "Why land management matters",
-				body: [
-					"Whatever the land is for, it needs managing. Small trees, shrubs, vines, brush and weeds come back fast, and left alone they crowd out what you want and hide what you need to see. Mulch returns nutrients to the soil, and a managed property is safer, easier to use and worth more.",
-				],
-			},
-			{
-				title: "Safety is a result, not a side effect.",
-				body: [
-					"Clearing fallen trees and brush takes away trip hazards and the cover that invasive animals use, so your family and your livestock have safer ground.",
-					"It is also the first step in restoring invaded habitat: remove the invasives, bring back native vegetation, and let the ecosystem recover.",
-				],
-			},
-			{
-				title: "The crew behind the machines",
-				body: [
-					"We are a Chattanooga-based team that shows up when we say we will, treats your property like our own, and tells you honestly what a job needs.",
-				],
-			},
-		],
-	},
 	area: {
 		documentTitle: "Land Clearing Service Area | Chattanooga, TN",
 		title: "100 miles from Chattanooga",
