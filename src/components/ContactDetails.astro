@@ -1,0 +1,19 @@
+---
+import { site } from "../data/site";
+import Hours from "./Hours.astro";
+---
+
+<div class="contact-facts">
+	<a class="btn btn-primary" href={site.phone.href}>Call {site.phone.display}</a>
+	<p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+	<p>{site.city}</p>
+	{
+		site.serviceArea && (
+			<div>
+				<h2 class="hours-title">Service area</h2>
+				<p>{site.serviceArea}</p>
+			</div>
+		)
+	}
+	<Hours />
+</div>

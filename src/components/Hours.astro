@@ -1,0 +1,25 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+	title?: string;
+}
+
+const { title = "Hours" } = Astro.props;
+---
+
+{
+	site.hours.length > 0 && (
+		<div class="hours">
+			<h2 class="hours-title">{title}</h2>
+			<dl>
+				{site.hours.map((row) => (
+					<div class="hours-row">
+						<dt>{row.days}</dt>
+						<dd>{row.time}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	)
+}

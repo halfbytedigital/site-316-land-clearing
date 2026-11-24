@@ -1,0 +1,35 @@
+---
+import { site } from "../data/site";
+
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/about", label: "About" },
+	{ href: "/services", label: "Services" },
+	{ href: "/contact", label: "Contact" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+	<div class="wrap">
+		<div class="header-bar">
+			<a class="brand" href="/">
+				<img src={site.logo} alt="" width="40" height="40" />
+				<span class="brand-name">{site.name}</span>
+			</a>
+			<a class="btn btn-primary header-call" href={site.phone.href}>
+				Call {site.phone.display}
+			</a>
+		</div>
+		<nav class="nav" aria-label="Primary">
+			{
+				links.map((link) => (
+					<a href={link.href} aria-current={link.href === path ? "page" : undefined}>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

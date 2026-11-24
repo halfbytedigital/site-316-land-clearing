@@ -1,0 +1,26 @@
+---
+import { site } from "../data/site";
+---
+
+{
+	site.testimonials.length > 0 && (
+		<section class="section">
+			<div class="wrap">
+				<h2 class="section-title">Testimonials</h2>
+				<ul class="quote-grid">
+					{site.testimonials.map((item) => (
+						<li class="card quote-card">
+							<blockquote>
+								<p>{item.quote}</p>
+							</blockquote>
+							<p class="quote-by">
+								<span class="quote-name">{item.name}</span>
+								<span class="quote-detail">{item.detail}</span>
+							</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}

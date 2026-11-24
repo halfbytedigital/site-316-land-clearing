@@ -1,0 +1,15 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="cta">
+	<div class="wrap cta-inner">
+		<h2>{site.name}</h2>
+		<p>{site.tagline}</p>
+		<p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+		<div class="actions">
+			<a class="btn btn-accent" href={site.phone.href}>Call {site.phone.display}</a>
+			<a class="btn btn-ghost" href="/contact">Contact</a>
+		</div>
+	</div>
+</section>

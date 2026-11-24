@@ -1,0 +1,31 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+	variant?: "section" | "card";
+}
+
+const { variant = "section" } = Astro.props;
+---
+
+{
+	site.serviceArea && variant === "section" && (
+		<section class="section service-area-band">
+			<div class="wrap">
+				<h2 class="section-title">Service area</h2>
+				<p class="city-line">{site.city}</p>
+				<p class="measure">{site.serviceArea}</p>
+			</div>
+		</section>
+	)
+}
+
+{
+	site.serviceArea && variant === "card" && (
+		<div class="card">
+			<h2 class="card-title">Service area</h2>
+			<p class="area-city"><strong>{site.city}</strong></p>
+			<p>{site.serviceArea}</p>
+		</div>
+	)
+}

@@ -1,0 +1,56 @@
+---
+import { site } from "../data/site";
+---
+
+<form class="card form-card" data-contact-form>
+	<div class="form-grid">
+		<label class="field">
+			Name
+			<input name="name" type="text" autocomplete="name" required />
+		</label>
+		<label class="field">
+			Phone
+			<input name="phone" type="tel" autocomplete="tel" required />
+		</label>
+		<label class="field field-full">
+			Email
+			<input name="email" type="email" autocomplete="email" required />
+		</label>
+		{
+			site.services.length > 0 && (
+				<label class="field field-full">
+					Service
+					<select name="service">
+						<option value="">Select a service</option>
+						{site.services.map((service) => (
+							<option value={service.title}>{service.title}</option>
+						))}
+					</select>
+				</label>
+			)
+		}
+		<label class="field field-full">
+			Message
+			<textarea name="message" required />
+		</label>
+	</div>
+	<p class="form-status" data-form-status role="status" hidden></p>
+	<button class="btn btn-accent" type="submit">Send message</button>
+</form>
+
+<script>
+	const form = document.querySelector("[data-contact-form]");
+	const status = document.querySelector("[data-form-status]");
+
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) return;
+		if (!form.checkValidity()) {
+			form.reportValidity();
+			return;
+		}
+		status.textContent =
+			"Not sent. This form is only a preview and does not deliver messages yet.";
+		status.hidden = false;
+	});
+</script>
