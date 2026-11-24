@@ -9,11 +9,6 @@ import { site } from "../data/site";
 			{
 				site.services.map((service) => (
 					<li class="rule-card">
-						<img
-							class:list={{ contain: service.image.fit === "contain" }}
-							src={service.image.src}
-							alt={service.image.alt}
-						/>
 						<h3>{service.title}</h3>
 						<p>{service.summary}</p>
 						<a href={service.href}>{service.linkLabel}</a>

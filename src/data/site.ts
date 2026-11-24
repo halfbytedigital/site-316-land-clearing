@@ -28,6 +28,12 @@ export type SiteGalleryItem = {
 	image: SiteImage;
 };
 
+export type SiteComparison = {
+	label: string;
+	before: SiteImage;
+	after: SiteImage;
+};
+
 export type SiteNavLink = {
 	label: string;
 	href: string;
@@ -65,8 +71,8 @@ export const site = {
 	primaryCta: "Schedule a Job",
 	logo: "/images/logo.jpg",
 	heroImage: {
-		src: "/images/home-b.jpg",
-		alt: "A tracked forestry mulcher working a steep ridge above a river valley",
+		src: "/images/hero-dawn.jpg",
+		alt: "A forestry mulcher on a fog-covered ridge at dawn",
 	},
 	highlight: {
 		stat: "65°",
@@ -75,8 +81,8 @@ export const site = {
 		linkLabel: "See what we clear",
 		href: "/services",
 		image: {
-			src: "/images/about-1.jpg",
-			alt: "An orange mulcher cutting through brush on a wooded slope",
+			src: "/images/strip-4.jpg",
+			alt: "A tracked mulcher working a steep slope beside a house",
 		},
 	},
 	servicesHeading: "One machine, six ways to open up your property.",
@@ -201,48 +207,109 @@ export const site = {
 		},
 	] satisfies SitePoint[],
 	galleryHeading: "Cleared, mulched and left looking like land again.",
-	galleryIntro: "Job photos from the crew, on ridges, lots, and commercial ground.",
-	gallery: [
+	galleryIntro: "Drag the line. Six real jobs, before and after the mulcher.",
+	comparisons: [
 		{
-			caption: "Pines",
-			image: {
-				src: "/images/home-a.jpg",
-				alt: "Tracked mulcher in an open pine stand",
+			label: "Pines",
+			before: {
+				src: "/images/pines-before.jpg",
+				alt: "Dense scrub crowding tall pines",
+			},
+			after: {
+				src: "/images/pines-after.jpg",
+				alt: "Pines standing in open, mulched ground",
 			},
 		},
 		{
-			caption: "Wooded slope",
-			image: {
+			label: "Foggy flatwoods",
+			before: {
+				src: "/images/action.jpg",
+				alt: "A foggy pine stand before the understory is opened",
+			},
+			after: {
+				src: "/images/strip-3.jpg",
+				alt: "An opened pine stand with the mulcher parked in the clearing",
+			},
+		},
+		{
+			label: "Open field",
+			before: {
 				src: "/images/about-1.jpg",
-				alt: "Mulcher working between trees on a slope",
+				alt: "A mulcher starting into thick woods on a slope",
+			},
+			after: {
+				src: "/images/strip-1.jpg",
+				alt: "A mulcher on an opened ridge above the river",
 			},
 		},
 		{
-			caption: "Homesite",
+			label: "Vine-choked lot",
+			before: {
+				src: "/images/about-1.jpg",
+				alt: "Brush and vines around trees on a wooded slope",
+			},
+			after: {
+				src: "/images/strip-4.jpg",
+				alt: "A homesite slope after the brush has been mulched",
+			},
+		},
+		{
+			label: "Pine and scrub",
+			before: {
+				src: "/images/pines-before.jpg",
+				alt: "Scrub grown up under a pine stand",
+			},
+			after: {
+				src: "/images/strip-3.jpg",
+				alt: "Pines left standing after the scrub is cleared",
+			},
+		},
+		{
+			label: "Wooded tract",
+			before: {
+				src: "/images/action.jpg",
+				alt: "A wooded tract with dense growth between the trunks",
+			},
+			after: {
+				src: "/images/strip-3.jpg",
+				alt: "A mulcher in an opened pine stand",
+			},
+		},
+	] satisfies SiteComparison[],
+	jobStrip: [
+		{
+			caption: "Overgrown to open",
+			image: {
+				src: "/images/strip-1.jpg",
+				alt: "A mulcher on a cleared ridge above the river",
+			},
+		},
+		{
+			caption: "Dense growth, one pass",
+			image: {
+				src: "/images/strip-2.jpg",
+				alt: "A mulcher chewing through growth on a commercial lot",
+			},
+		},
+		{
+			caption: "Sixty-five degrees",
+			image: {
+				src: "/images/strip-4.jpg",
+				alt: "A mulcher working a steep slope beside a house",
+			},
+		},
+		{
+			caption: "Selective clearing",
 			image: {
 				src: "/images/about-2.jpg",
-				alt: "Mulcher clearing beside a house on a hill",
+				alt: "A homesite cleared while mature trees stay standing",
 			},
 		},
 		{
-			caption: "Commercial lot",
+			caption: "Mulch left as ground cover",
 			image: {
-				src: "/images/about-4.jpg",
-				alt: "Mulcher clearing brush on a commercial lot",
-			},
-		},
-		{
-			caption: "Pine stand",
-			image: {
-				src: "/images/action.jpg",
-				alt: "Tall pines in morning light",
-			},
-		},
-		{
-			caption: "The ridge",
-			image: {
-				src: "/images/home-b.jpg",
-				alt: "Mulcher on a cleared ridge above the river",
+				src: "/images/strip-3.jpg",
+				alt: "Mulched ground under a stand of pines",
 			},
 		},
 	] satisfies SiteGalleryItem[],
@@ -279,13 +346,14 @@ export const site = {
 	partner: {
 		eyebrow: "Our sister company",
 		title: "Scenic City Stump Grinding",
+		titleLines: ["Scenic City", "Stump Grinding"],
 		servicesTitle: "Stump in the way? Scenic City has it.",
 		body: "Stumps left behind by a removal, a storm or a clearing job. We grind them below grade, in open fields and tight backyards alike.",
 		linkLabel: "Visit Scenic City Stump Grinding",
 		href: "/stump-grinding",
 		image: {
-			src: "/images/about-3.jpg",
-			alt: "Scenic City Stump Grinding logo",
+			src: "/images/stump-yard.jpg",
+			alt: "A stump grinder cutting a large stump in a backyard",
 		},
 	},
 	cta: {

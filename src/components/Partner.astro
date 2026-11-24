@@ -6,14 +6,22 @@ interface Props {
 }
 
 const { variant = "home" } = Astro.props;
-const title = variant === "services" ? site.partner.servicesTitle : site.partner.title;
+const lines =
+	variant === "home" ? site.partner.titleLines : [site.partner.servicesTitle];
 ---
 
-<section class="partner">
+<section class="section partner">
 	<div class="wrap partner-grid">
 		<div>
 			{variant === "home" && <p class="kicker">{site.partner.eyebrow}</p>}
-			<h2>{title}</h2>
+			<h2>
+				{lines.map((line, index) => (
+					<>
+						{index > 0 && <br />}
+						{line}
+					</>
+				))}
+			</h2>
 			<p>{site.partner.body}</p>
 			<div class="actions">
 				<a class="btn btn-outline" href={site.partner.href}>{site.partner.linkLabel}</a>
