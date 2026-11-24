@@ -6,35 +6,24 @@ interface Props {
 }
 
 const reviews = Astro.props.reviews ?? visibleReviews();
-const featured = reviews.slice(0, 3);
-const more = reviews.slice(3);
+const desktopCount = 3;
+const mobileCount = 2;
 
 function showStars(source: string) {
-	return source === "Google" || source.startsWith("Google ");
+	const label = source.trim().toLowerCase();
+	if (label === "website" || label.startsWith("website ")) return false;
+	return label === "google" || label.startsWith("google ");
 }
 ---
 
 {
-	featured.length > 0 && (
+	reviews.length > 0 && (
 		<ul class="review-cards">
-			{featured.map((review) => (
-				<li data-reveal>
-					<blockquote>
-						{showStars(review.source) && (
-							<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
-								{"★".repeat(review.rating)}
-							</span>
-						)}
-						<p>{review.text}</p>
-						<footer>
-							{review.name}
-							{review.source && <span class="review-source">{review.source}</span>}
-						</footer>
-					</blockquote>
-				</li>
-			))}
-			{more.map((review) => (
-				<li class="is-extra" data-reveal>
+			{reviews.map((review, index) => (
+				<li
+					data-reveal
+					class:list={[index >= desktopCount && "is-extra", index >= mobileCount && "is-mobile-extra"]}
+				>
 					<blockquote>
 						{showStars(review.source) && (
 							<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
@@ -53,8 +42,12 @@ function showStars(source: string) {
 	)
 }
 {
-	more.length > 0 && (
-		<button class="review-more" type="button" aria-expanded="false">
+	reviews.length > mobileCount && (
+		<button
+			class:list={["review-more", reviews.length <= desktopCount && "is-mobile-only"]}
+			type="button"
+			aria-expanded="false"
+		>
 			More reviews
 		</button>
 	)

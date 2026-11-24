@@ -40,6 +40,8 @@ type AboutPage = {
 	ctaLabel: string;
 	ctaHref: string;
 	owners: AboutOwner[] | null;
+	/** False until the people in the crew photo are confirmed. The caption stays "The 316 crew". */
+	namesConfirmed: boolean;
 	nameMeaning: string | null;
 	foundedYear: number | null;
 	insured: string | null;
@@ -83,6 +85,7 @@ export const about: AboutPage = {
 	ctaLabel: "Schedule a walk-through",
 	ctaHref: "/contact",
 	owners: [{ name: "Hershel", role: "Owner" }],
+	namesConfirmed: false,
 	nameMeaning: null,
 	foundedYear: null,
 	insured: null,
@@ -165,7 +168,8 @@ export function filled(value: string | null | undefined): value is string {
 	return typeof value === "string" && value.trim().length > 0;
 }
 
-export function crewCaption(owners: AboutOwner[] | null): string | null {
+export function crewCaption(owners: AboutOwner[] | null, namesConfirmed = false): string | null {
+	if (!namesConfirmed) return null;
 	const people = (owners ?? []).filter((owner) => filled(owner.name));
 	if (people.length === 0) return null;
 	return people
@@ -173,9 +177,9 @@ export function crewCaption(owners: AboutOwner[] | null): string | null {
 		.join(" · ");
 }
 
-/** Names the people in the photo once owner names exist. Otherwise keeps the generic alt. */
-export function crewAlt(owners: AboutOwner[] | null, fallback: string): string {
-	return crewCaption(owners) ?? fallback;
+/** Names the people in the photo once those names are confirmed. Otherwise keeps the generic alt. */
+export function crewAlt(owners: AboutOwner[] | null, fallback: string, namesConfirmed = false): string {
+	return crewCaption(owners, namesConfirmed) ?? fallback;
 }
 
 export function trustStats(page: AboutPage = about): AboutStat[] {

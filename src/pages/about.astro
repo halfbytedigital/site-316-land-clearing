@@ -21,8 +21,8 @@ import {
 	visibleReviews,
 } from "../data/about";
 
-const caption = crewCaption(about.owners);
-const crewPhoto = { ...about.crewImage, alt: crewAlt(about.owners, about.crewImage.alt) };
+const caption = crewCaption(about.owners, about.namesConfirmed) ?? "Hershel (Owner) and His Wife, Lara";
+const crewPhoto = { ...about.crewImage, alt: crewAlt(about.owners, about.crewImage.alt, about.namesConfirmed) };
 const specs = machineSpecs();
 const reviews = visibleReviews();
 ---
@@ -85,5 +85,5 @@ const reviews = visibleReviews();
 			</section>
 		)
 	}
-	<ClosingCta />
+	<ClosingCta eyebrow="Next step" />
 </BaseLayout>

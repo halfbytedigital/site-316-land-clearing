@@ -1619,14 +1619,22 @@ a:not(.btn):hover {
 	line-height: 1.45;
 }
 
+.area-towns h2 {
+	max-width: 16em;
+	font-size: clamp(40px, 6vw, 80px);
+	line-height: 0.95;
+	text-wrap: balance;
+}
+
 .place-grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	margin: 0;
+	grid-template-columns: minmax(0, 1fr);
+	margin: var(--stack-head) 0 0;
 	border-top: 1px solid var(--color-line);
 }
 
 .place-grid li {
+	min-width: 0;
 	padding: 0.85rem 0.75rem 0.85rem 0;
 	border-bottom: 1px solid var(--color-line);
 	font-size: 18px;
@@ -1636,6 +1644,10 @@ a:not(.btn):hover {
 	.service-index li.has-photo {
 		grid-template-columns: minmax(0, 1fr) minmax(240px, 420px);
 		column-gap: var(--gutter-split);
+	}
+
+	.place-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -1942,8 +1954,21 @@ a:not(.btn):hover {
 	display: none;
 }
 
-.review-cards.is-open li.is-extra {
+.review-cards.is-open li.is-extra,
+.review-cards.is-open li.is-mobile-extra {
 	display: block;
+}
+
+@media (max-width: 767px) {
+	.review-cards li.is-mobile-extra {
+		display: none;
+	}
+}
+
+@media (min-width: 768px) {
+	.review-more.is-mobile-only {
+		display: none;
+	}
 }
 
 .review-cards blockquote {
