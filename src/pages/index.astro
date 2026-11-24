@@ -6,8 +6,9 @@ import ServiceList from "../components/ServiceList.astro";
 import Gallery from "../components/Gallery.astro";
 import Benefits from "../components/Benefits.astro";
 import Testimonials from "../components/Testimonials.astro";
-import Partner from "../components/Partner.astro";
-import CallToAction from "../components/CallToAction.astro";
+import CtaStrip from "../components/sections/CtaStrip.astro";
+import ClosingCta from "../components/sections/ClosingCta.astro";
+import { site } from "../data/site";
 ---
 
 <BaseLayout>
@@ -17,6 +18,11 @@ import CallToAction from "../components/CallToAction.astro";
 	<Gallery />
 	<Benefits />
 	<Testimonials />
-	<Partner />
-	<CallToAction />
+	<CtaStrip
+		title={site.partner.titleLines}
+		href={site.partner.href}
+		label={site.partner.linkLabel}
+		tone="green"
+	/>
+	<ClosingCta />
 </BaseLayout>

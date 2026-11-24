@@ -1,0 +1,20 @@
+---
+import type { SitePoint } from "../../data/site";
+
+interface Props {
+	items: SitePoint[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="feature-list">
+	{
+		items.map((item) => (
+			<li>
+				<h3>{item.title}</h3>
+				<p>{item.description}</p>
+			</li>
+		))
+	}
+</ul>

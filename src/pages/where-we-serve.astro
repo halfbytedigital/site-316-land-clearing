@@ -1,11 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import AreaContent from "../components/AreaContent.astro";
-import CallToAction from "../components/CallToAction.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import SplitSection from "../components/sections/SplitSection.astro";
+import ClosingCta from "../components/sections/ClosingCta.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title={site.area.title}>
-	<AreaContent />
-	<CallToAction title={site.area.closingTitle} />
+<BaseLayout documentTitle={site.area.documentTitle}>
+	<PageHero
+		variant="image"
+		title={site.area.title}
+		lede={site.area.lede}
+		image={site.area.image}
+		cta={{ label: site.primaryCta, href: "/contact" }}
+	/>
+	<SplitSection surface title={site.area.heading} body={site.area.body}>
+		<ul class="place-grid">
+			{site.area.places.map((place) => <li>{place}</li>)}
+		</ul>
+	</SplitSection>
+	<ClosingCta title={site.area.closingTitle} />
 </BaseLayout>

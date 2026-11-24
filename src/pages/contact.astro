@@ -1,18 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/sections/Container.astro";
 import ContactDetails from "../components/ContactDetails.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title={site.contact.title}>
-	<section class="page-section">
-		<div class="wrap">
-			<h1 class="block-title">{site.contact.title}</h1>
-			<div class="contact-layout" style="margin-top: 2rem">
+<BaseLayout documentTitle={site.contact.documentTitle}>
+	<section class="band contact-page">
+		<Container>
+			<h1>
+				{
+					site.contact.titleLines.map((line, index) => (
+						<>
+							{index > 0 && <br />}
+							{line}
+						</>
+					))
+				}
+			</h1>
+			<p class="hero-block-lede">{site.contact.lede}</p>
+			<div class="contact-columns">
 				<ContactDetails />
-				<ContactForm />
+				<div class="contact-form-col">
+					<ContactForm />
+				</div>
 			</div>
-		</div>
+		</Container>
 	</section>
 </BaseLayout>

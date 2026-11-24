@@ -1,0 +1,75 @@
+---
+import type { SiteImage } from "../../data/site";
+import Container from "./Container.astro";
+
+interface Props {
+	variant?: "image" | "solid-green" | "plain";
+	eyebrow?: string;
+	title: string | string[];
+	accentLine?: number;
+	lede?: string;
+	cta?: { label: string; href: string };
+	image?: SiteImage;
+	sideImage?: SiteImage;
+}
+
+const {
+	variant = "plain",
+	eyebrow,
+	title,
+	accentLine,
+	lede,
+	cta,
+	image,
+	sideImage,
+} = Astro.props;
+
+const lines = Array.isArray(title) ? title : [title];
+---
+
+<section class:list={["hero-block", `is-${variant}`, { "has-side": Boolean(sideImage) }]}>
+	{
+		variant === "image" && image && (
+			<div class="hero-block-media">
+				<img src={image.src} alt={image.alt} width={image.width} height={image.height} />
+			</div>
+		)
+	}
+	<Container class="hero-block-inner">
+		{
+			sideImage && (
+				<figure class="hero-block-side">
+					<img
+						src={sideImage.src}
+						alt={sideImage.alt}
+						width={sideImage.width}
+						height={sideImage.height}
+					/>
+				</figure>
+			)
+		}
+		<div class="hero-block-copy">
+			{eyebrow && <p class="kicker">{eyebrow}</p>}
+			<h1>
+				{
+					lines.map((line, index) => (
+						<>
+							{index > 0 && <br />}
+							<span class={index === accentLine ? "accent" : undefined}>{line}</span>
+						</>
+					))
+				}
+			</h1>
+			{lede && <p class="hero-block-lede">{lede}</p>}
+			{
+				cta && (
+					<div class="actions">
+						<a class="btn" href={cta.href}>
+							{cta.label}
+						</a>
+					</div>
+				)
+			}
+		</div>
+	</Container>
+</section>

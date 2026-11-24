@@ -1,11 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ServicesContent from "../components/ServicesContent.astro";
-import CallToAction from "../components/CallToAction.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import ServiceIndex from "../components/sections/ServiceIndex.astro";
+import SplitSection from "../components/sections/SplitSection.astro";
+import CtaStrip from "../components/sections/CtaStrip.astro";
+import ClosingCta from "../components/sections/ClosingCta.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title={site.servicesPage.title}>
-	<ServicesContent />
-	<CallToAction />
+<BaseLayout documentTitle={site.servicesPage.documentTitle}>
+	<PageHero
+		variant="image"
+		title={site.servicesPage.title}
+		lede={site.servicesPage.lede}
+		image={site.servicesPage.image}
+		cta={{ label: site.primaryCta, href: "/contact" }}
+	/>
+	<ServiceIndex />
+	<SplitSection
+		surface
+		title={site.reasonsHeading}
+		image={site.servicesPage.reasonsImage}
+		imageSide="left"
+		features={site.reasons}
+	/>
+	<CtaStrip
+		title={site.partner.servicesTitle}
+		href={site.partner.href}
+		label={site.partner.linkLabel}
+	/>
+	<ClosingCta />
 </BaseLayout>

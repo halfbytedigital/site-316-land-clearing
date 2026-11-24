@@ -6,10 +6,12 @@ import Footer from "../components/Footer.astro";
 
 interface Props {
 	title?: string;
+	documentTitle?: string;
 }
 
-const { title } = Astro.props;
-const documentTitle = title ? `${title} | ${site.name}` : `${site.name} | Forestry Mulching in ${site.city}`;
+const { title, documentTitle: fullTitle } = Astro.props;
+const documentTitle =
+	fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Forestry Mulching in ${site.city}`);
 const ogImage = new URL(site.heroImage.src, site.url).href;
 const pageUrl = new URL(Astro.url.pathname, site.url).href;
 

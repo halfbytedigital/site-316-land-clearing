@@ -1,0 +1,32 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+	title: string | string[];
+	href: string;
+	label: string;
+	surface?: boolean;
+	tone?: "default" | "green";
+}
+
+const { title, href, label, surface = false, tone = "default" } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+---
+
+<section class:list={["cta-strip", { "band-surface": surface, "is-green": tone === "green" }]}>
+	<Container>
+		<div class="cta-strip-inner">
+			<h2>
+				{
+					lines.map((line, index) => (
+						<>
+							{index > 0 && <br />}
+							{line}
+						</>
+					))
+				}
+			</h2>
+			<a class="btn btn-outline" href={href}>{label}</a>
+		</div>
+	</Container>
+</section>

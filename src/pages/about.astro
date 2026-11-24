@@ -1,11 +1,25 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import AboutContent from "../components/AboutContent.astro";
-import CallToAction from "../components/CallToAction.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import SplitSection from "../components/sections/SplitSection.astro";
+import ClosingCta from "../components/sections/ClosingCta.astro";
 import { site } from "../data/site";
+
+const [land, safety, crew] = site.about.sections;
 ---
 
-<BaseLayout title={site.about.title}>
-	<AboutContent />
-	<CallToAction />
+<BaseLayout documentTitle={site.about.documentTitle}>
+	<PageHero variant="plain" title={site.about.heroLines} accentLine={1} lede={site.about.lede} />
+	<SplitSection title={land.title} body={land.body} image={site.about.landImage} imageSide="left" />
+	<SplitSection surface title={safety.title}>
+		{safety.body.map((paragraph) => <p>{paragraph}</p>)}
+	</SplitSection>
+	<SplitSection
+		title={crew.title}
+		body={crew.body}
+		image={site.about.image}
+		imageSide="right"
+		ratio="portrait"
+	/>
+	<ClosingCta />
 </BaseLayout>

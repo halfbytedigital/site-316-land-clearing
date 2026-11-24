@@ -1,0 +1,60 @@
+---
+import type { SiteImage, SitePoint } from "../../data/site";
+import Container from "./Container.astro";
+import FeatureList from "./FeatureList.astro";
+
+interface Props {
+	title: string;
+	body?: string | string[];
+	image?: SiteImage;
+	imageSide?: "left" | "right";
+	ratio?: "landscape" | "portrait";
+	surface?: boolean;
+	features?: SitePoint[];
+}
+
+const {
+	title,
+	body,
+	image,
+	imageSide = "left",
+	ratio = "landscape",
+	surface = false,
+	features,
+} = Astro.props;
+
+const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
+---
+
+<section class:list={["band", { "band-surface": surface }]}>
+	<Container>
+		<div
+			class="split-block"
+			data-image-side={image ? imageSide : "none"}
+			style={`--split-ratio: ${ratio === "portrait" ? "4 / 5" : "4 / 3"}`}
+		>
+			<div class="split-copy">
+				<h2>{title}</h2>
+				{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+				{features && features.length > 0 && <FeatureList items={features} />}
+			</div>
+			{
+				image ? (
+					<figure class="split-media">
+						<img
+							src={image.src}
+							alt={image.alt}
+							width={image.width}
+							height={image.height}
+							loading="lazy"
+						/>
+					</figure>
+				) : (
+					<div class="split-aside">
+						<slot />
+					</div>
+				)
+			}
+		</div>
+	</Container>
+</section>

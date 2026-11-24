@@ -92,6 +92,7 @@ export const site = {
 	},
 	servicesHeading: "One machine, six ways to open up your property.",
 	servicesPage: {
+		documentTitle: "Land Clearing & Forestry Mulching Services | 316 Land Clearing",
 		title: "What we clear",
 		lede: "Clearing tomorrow's landscapes today, from a quarter acre to a whole ridge.",
 		image: {
@@ -99,6 +100,12 @@ export const site = {
 			alt: "A tracked mulcher cutting brush on a wooded slope",
 			width: 1920,
 			height: 1281,
+		},
+		reasonsImage: {
+			src: "/images/home-b.jpg",
+			alt: "A mulcher on a steep ridge with a river and bluffs behind it",
+			width: 1800,
+			height: 1200,
 		},
 	},
 	services: [
@@ -295,8 +302,16 @@ export const site = {
 		body: "Send the address and a few photos. We will walk it, tell you what the machine can reach, and quote it in writing.",
 	},
 	about: {
+		documentTitle: "About 316 Land Clearing | Chattanooga Forestry Mulching",
 		title: "Your vision. Our passion.",
+		heroLines: ["Your vision.", "Our passion."],
 		lede: "316 Land Clearing is the tri-state area's foremost provider of land clearing and forestry mulching, built around equipment that works slopes up to 65°.",
+		landImage: {
+			src: "/images/strip-4.jpg",
+			alt: "A tracked mulcher working a steep slope beside a house",
+			width: 1200,
+			height: 801,
+		},
 		image: {
 			src: "/images/team.jpg",
 			alt: "The 316 Land Clearing crew standing in a field",
@@ -326,6 +341,7 @@ export const site = {
 		],
 	},
 	area: {
+		documentTitle: "Land Clearing Service Area | Chattanooga, TN",
 		title: "100 miles from Chattanooga",
 		lede: "Serving Chattanooga and beyond, with the same prompt, reliable crew on every job.",
 		heading: "If it is in the tri-state, we can get there.",
@@ -353,14 +369,16 @@ export const site = {
 		},
 	},
 	stump: {
+		documentTitle: "Stump Grinding in Chattanooga, TN | Scenic City Stump Grinding",
 		eyebrow: "A 316 Land Clearing company",
 		title: "Scenic City Stump Grinding",
+		titleLines: ["Scenic City", "Stump", "Grinding"],
 		lede: "Stumps ground out of yards, fields and hillsides around Chattanooga, by the same crew that clears the land around them.",
 		image: {
-			src: "/images/about-1.jpg",
-			alt: "A tracked mulcher working through brush on a wooded slope",
-			width: 1800,
-			height: 1201,
+			src: "/images/stump-yard.jpg",
+			alt: "A stump grinder cutting a large stump down to mulch",
+			width: 1152,
+			height: 896,
 		},
 		quoteLabel: "Get a stump quote",
 		heading: "The stump is gone. The yard is yours again.",
@@ -392,7 +410,9 @@ export const site = {
 		ctaTitle: "Point us at the stump.",
 	},
 	contact: {
+		documentTitle: "Schedule a Land Clearing Job | 316 Land Clearing",
 		title: "Schedule a job",
+		titleLines: ["Schedule", "a job"],
 		lede: "Tell us where the property is and what needs to go. We will call you back to set up a walk-through and a written quote.",
 		talkTitle: "Prefer to talk?",
 		note: "Chattanooga, TN and up to 100 miles around. Stump grinding requests come through here too.",
