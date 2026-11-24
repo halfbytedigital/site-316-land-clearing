@@ -1,8 +1,10 @@
 ---
 import { site } from "../data/site";
+
+const options = [...site.services.map((service) => service.title), site.contact.otherOption];
 ---
 
-<form class="card form-card" data-contact-form>
+<form class="form-card" data-contact-form>
 	<div class="form-grid">
 		<label class="field">
 			Name
@@ -16,26 +18,24 @@ import { site } from "../data/site";
 			Email
 			<input name="email" type="email" autocomplete="email" required />
 		</label>
-		{
-			site.services.length > 0 && (
-				<label class="field field-full">
-					Service
-					<select name="service">
-						<option value="">Select a service</option>
-						{site.services.map((service) => (
-							<option value={service.title}>{service.title}</option>
-						))}
-					</select>
-				</label>
-			)
-		}
 		<label class="field field-full">
-			Message
+			{site.contact.propertyLabel}
+			<input name="property" type="text" autocomplete="street-address" required />
+		</label>
+		<label class="field field-full">
+			{site.contact.serviceLabel}
+			<select name="service" required>
+				<option value="" disabled selected>{site.contact.servicePlaceholder}</option>
+				{options.map((option) => <option value={option}>{option}</option>)}
+			</select>
+		</label>
+		<label class="field field-full">
+			{site.contact.messageLabel}
 			<textarea name="message" required />
 		</label>
 	</div>
 	<p class="form-status" data-form-status role="status" hidden></p>
-	<button class="btn btn-accent" type="submit">Send message</button>
+	<button class="btn btn-block" type="submit">{site.contact.submitLabel}</button>
 </form>
 
 <script>

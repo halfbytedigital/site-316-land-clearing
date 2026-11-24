@@ -1,35 +1,30 @@
 ---
 import { site } from "../data/site";
-import Hours from "./Hours.astro";
-
-const links = [
-	{ href: "/", label: "Home" },
-	{ href: "/about", label: "About" },
-	{ href: "/services", label: "Services" },
-	{ href: "/contact", label: "Contact" },
-];
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
 	<div class="wrap footer-grid">
-		<div class="footer-meta">
+		<div>
 			<p class="footer-name">{site.name}</p>
-			<p>{site.city}</p>
-			<p><a class="link" href={site.phone.href}>{site.phone.display}</a></p>
-			<p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+			<p class="footer-partner">{site.partnerName}</p>
+			<a class="footer-phone" href={site.phone.href}>{site.phone.display}</a>
+			<p class="footer-area">{site.serviceArea}</p>
 		</div>
-		<Hours />
 		<nav class="footer-nav" aria-label="Footer">
-			{
-				links.map((link) => (
-					<a href={link.href}>{link.label}</a>
-				))
-			}
+			{site.nav.map((link) => <a href={link.href}>{link.label}</a>)}
 		</nav>
+		<div>
+			<p class="social-label">{site.socialHeading}</p>
+			<div class="social">
+				{site.social.map((link) => (
+					<a href={link.href} rel="noreferrer">{link.label}</a>
+				))}
+			</div>
+		</div>
 	</div>
 	<div class="wrap footer-base">
-		<p>&copy; {year} {site.name}</p>
+		<p>&copy; {year} {site.footerCredit}</p>
 	</div>
 </footer>

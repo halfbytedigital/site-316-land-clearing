@@ -1,0 +1,17 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section">
+	<div class="wrap highlight">
+		<div class="highlight-copy">
+			<p class="stat">{site.highlight.stat}</p>
+			<h2>{site.highlight.title}</h2>
+			<p>{site.highlight.body}</p>
+			<a class="text-link" href={site.highlight.href}>{site.highlight.linkLabel}</a>
+		</div>
+		<div class="highlight-photo">
+			<img src={site.highlight.image.src} alt={site.highlight.image.alt} />
+		</div>
+	</div>
+</section>

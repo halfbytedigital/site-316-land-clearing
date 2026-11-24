@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AreaContent from "../components/AreaContent.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={site.area.title}>
+	<AreaContent />
+	<CallToAction title={site.area.closingTitle} />
+</BaseLayout>

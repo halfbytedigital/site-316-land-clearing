@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StumpContent from "../components/StumpContent.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={site.stump.title}>
+	<StumpContent />
+	<CallToAction title={site.stump.ctaTitle} />
+</BaseLayout>

@@ -2,9 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AboutContent from "../components/AboutContent.astro";
 import CallToAction from "../components/CallToAction.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="About">
+<BaseLayout title={site.about.title}>
 	<AboutContent />
 	<CallToAction />
 </BaseLayout>

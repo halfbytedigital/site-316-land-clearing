@@ -1,0 +1,19 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section section-surface">
+	<div class="wrap benefit-layout">
+		<h2>{site.benefitsHeading}</h2>
+		<ul class="benefit-list">
+			{
+				site.benefits.map((item) => (
+					<li>
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

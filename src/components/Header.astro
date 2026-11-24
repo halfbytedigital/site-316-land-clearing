@@ -1,35 +1,36 @@
 ---
 import { site } from "../data/site";
 
-const links = [
-	{ href: "/", label: "Home" },
-	{ href: "/about", label: "About" },
-	{ href: "/services", label: "Services" },
-	{ href: "/contact", label: "Contact" },
-];
-
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-header">
-	<div class="wrap">
-		<div class="header-bar">
-			<a class="brand" href="/">
-				<img src={site.logo} alt="" width="40" height="40" />
-				<span class="brand-name">{site.name}</span>
-			</a>
-			<a class="btn btn-primary header-call" href={site.phone.href}>
-				Call {site.phone.display}
-			</a>
-		</div>
-		<nav class="nav" aria-label="Primary">
+	<div class="wrap header-bar">
+		<a class="wordmark" href="/">
+			{site.wordmark.lead} <span>{site.wordmark.accent}</span>
+		</a>
+		<nav class="nav-pill" id="site-nav" aria-label="Main">
 			{
-				links.map((link) => (
+				site.nav.map((link) => (
 					<a href={link.href} aria-current={link.href === path ? "page" : undefined}>
 						{link.label}
 					</a>
 				))
 			}
 		</nav>
+		<a class="btn header-cta" href="/contact">{site.primaryCta}</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+			Menu
+		</button>
 	</div>
 </header>
+
+<script>
+	const header = document.querySelector(".site-header");
+	const button = document.querySelector(".menu-toggle");
+
+	button?.addEventListener("click", () => {
+		const open = header?.classList.toggle("nav-open");
+		button.setAttribute("aria-expanded", String(Boolean(open)));
+	});
+</script>

@@ -1,15 +1,20 @@
 ---
 import { site } from "../data/site";
+
+interface Props {
+	title?: string;
+}
+
+const { title = site.cta.title } = Astro.props;
 ---
 
-<section class="cta">
-	<div class="wrap cta-inner">
-		<h2>{site.name}</h2>
-		<p>{site.tagline}</p>
-		<p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+<section class="section cta">
+	<div class="wrap">
+		<h2>{title}</h2>
+		<p>{site.cta.body}</p>
 		<div class="actions">
-			<a class="btn btn-accent" href={site.phone.href}>Call {site.phone.display}</a>
-			<a class="btn btn-ghost" href="/contact">Contact</a>
+			<a class="btn" href="/contact">{site.primaryCta}</a>
+			<a class="phone-link" href={site.phone.href}>or call {site.phone.display}</a>
 		</div>
 	</div>
 </section>

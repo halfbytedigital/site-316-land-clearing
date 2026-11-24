@@ -1,0 +1,35 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="page-section">
+	<div class="wrap stack">
+		<div>
+			<p class="kicker">{site.stump.eyebrow}</p>
+			<h1 class="block-title">{site.stump.title}</h1>
+			<p class="lede">{site.stump.lede}</p>
+			<div class="actions">
+				<a class="btn" href="/contact">{site.stump.quoteLabel}</a>
+			</div>
+		</div>
+		<div>
+			<h2 class="block-title">{site.stump.heading}</h2>
+			<ul class="benefit-list" style="margin-top: 1.5rem">
+				{
+					site.stump.points.map((point) => (
+						<li>
+							<h3>{point.title}</h3>
+							<p>{point.description}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div>
+			<h2 class="block-title">{site.stump.crossTitle}</h2>
+			<div class="actions">
+				<a class="btn btn-outline" href={site.stump.crossHref}>{site.stump.crossLabel}</a>
+			</div>
+		</div>
+	</div>
+</section>

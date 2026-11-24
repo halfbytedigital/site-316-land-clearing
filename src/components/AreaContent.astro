@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="page-section">
+	<div class="wrap stack">
+		<div>
+			<h1 class="block-title">{site.area.title}</h1>
+			<p class="lede">{site.area.lede}</p>
+		</div>
+		<div>
+			<h2 class="block-title">{site.area.heading}</h2>
+			<p class="lede">{site.area.body}</p>
+			<ul class="place-list">
+				{site.area.places.map((place) => <li>{place}</li>)}
+			</ul>
+		</div>
+		<figure class="area-map">
+			<img src={site.area.image.src} alt={site.area.image.alt} />
+		</figure>
+	</div>
+</section>

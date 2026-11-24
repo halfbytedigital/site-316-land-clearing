@@ -1,23 +1,25 @@
 ---
 import { site } from "../data/site";
-import Hours from "./Hours.astro";
-import ServiceArea from "./ServiceArea.astro";
 ---
 
 <section class="page-section">
-	<div class="wrap">
-		<h1>About</h1>
-		<p class="lede">{site.tagline}</p>
-		<div class="about-grid">
-			<div class="prose">
-				{site.about.map((paragraph) => <p>{paragraph}</p>)}
-			</div>
-			<div class="stack">
-				<div class="card">
-					<Hours />
-				</div>
-				<ServiceArea variant="card" />
-			</div>
+	<div class="wrap stack">
+		<div>
+			<h1 class="block-title">{site.about.title}</h1>
+			<p class="lede">{site.about.lede}</p>
 		</div>
+		{
+			site.about.sections.map((section) => (
+				<div class="prose">
+					<h2 class="block-title">{section.title}</h2>
+					{section.body.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
+			))
+		}
+		<figure class="crew-photo">
+			<img src={site.about.image.src} alt={site.about.image.alt} />
+		</figure>
 	</div>
 </section>

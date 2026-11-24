@@ -1,0 +1,45 @@
+---
+import { site } from "../data/site";
+import Partner from "./Partner.astro";
+---
+
+<section class="page-hero">
+	<div class="page-hero-media">
+		<img src={site.servicesPage.image.src} alt={site.servicesPage.image.alt} />
+	</div>
+	<div class="page-hero-copy">
+		<h1>{site.servicesPage.title}</h1>
+		<p class="lede">{site.servicesPage.lede}</p>
+	</div>
+</section>
+<section class="page-section">
+	<div class="wrap">
+		<ol class="service-rows">
+			{
+				site.services.map((service, index) => (
+					<li class="service-row">
+						<span class="num">{String(index + 1).padStart(2, "0")}</span>
+						<h2>{service.title}</h2>
+						<p>{service.description}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+<section class="section section-surface">
+	<div class="wrap">
+		<h2>{site.reasonsHeading}</h2>
+		<ul class="reason-grid">
+			{
+				site.reasons.map((reason) => (
+					<li>
+						<h3>{reason.title}</h3>
+						<p class="muted">{reason.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+<Partner variant="services" />

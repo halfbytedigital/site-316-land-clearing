@@ -3,12 +3,23 @@ import { site } from "../data/site";
 ---
 
 <section class="hero">
-	<div class="wrap hero-inner">
-		<p class="kicker">{site.city}</p>
-		<h1>{site.tagline}</h1>
+	<div class="hero-media">
+		<img src={site.heroImage.src} alt={site.heroImage.alt} />
+	</div>
+	<div class="hero-copy">
+		<p class="kicker">{site.eyebrow}</p>
+		<h1>
+			{site.headline.map((line, index) => (
+				<>
+					{index > 0 && <br />}
+					{line}
+				</>
+			))}
+		</h1>
+		<p class="hero-lede">{site.tagline}</p>
 		<div class="actions">
-			<a class="btn btn-accent" href={site.phone.href}>Call {site.phone.display}</a>
-			<a class="btn btn-ghost" href="/contact">Contact</a>
+			<a class="btn" href="/contact">{site.primaryCta}</a>
+			<a class="phone-link" href={site.phone.href}>{site.phone.display}</a>
 		</div>
 	</div>
 </section>

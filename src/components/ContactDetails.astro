@@ -1,19 +1,15 @@
 ---
 import { site } from "../data/site";
-import Hours from "./Hours.astro";
 ---
 
 <div class="contact-facts">
-	<a class="btn btn-primary" href={site.phone.href}>Call {site.phone.display}</a>
-	<p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
-	<p>{site.city}</p>
-	{
-		site.serviceArea && (
-			<div>
-				<h2 class="hours-title">Service area</h2>
-				<p>{site.serviceArea}</p>
-			</div>
-		)
-	}
-	<Hours />
+	<p>{site.contact.lede}</p>
+	<p class="kicker" style="margin-top: 1.5rem">{site.contact.talkTitle}</p>
+	<a class="phone-display" href={site.phone.href}>{site.phone.display}</a>
+	<p class="muted">{site.contact.note}</p>
+	<div class="social">
+		{site.social.map((link) => (
+			<a href={link.href} rel="noreferrer">{link.label}</a>
+		))}
+	</div>
 </div>

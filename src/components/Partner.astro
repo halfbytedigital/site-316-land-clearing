@@ -1,0 +1,24 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+	variant?: "home" | "services";
+}
+
+const { variant = "home" } = Astro.props;
+const title = variant === "services" ? site.partner.servicesTitle : site.partner.title;
+---
+
+<section class="partner">
+	<div class="wrap partner-grid">
+		<div>
+			{variant === "home" && <p class="kicker">{site.partner.eyebrow}</p>}
+			<h2>{title}</h2>
+			<p>{site.partner.body}</p>
+			<div class="actions">
+				<a class="btn btn-outline" href={site.partner.href}>{site.partner.linkLabel}</a>
+			</div>
+		</div>
+		<img src={site.partner.image.src} alt={site.partner.image.alt} />
+	</div>
+</section>

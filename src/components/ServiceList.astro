@@ -1,29 +1,25 @@
 ---
 import { site } from "../data/site";
-
-interface Props {
-	level?: "h1" | "h2";
-}
-
-const { level = "h2" } = Astro.props;
-const Heading = level;
-const ItemHeading = level === "h1" ? "h2" : "h3";
 ---
 
-{
-	site.services.length > 0 && (
-		<section class:list={["section", { "page-section": level === "h1" }]}>
-			<div class="wrap">
-				<Heading class="section-title">Services</Heading>
-				<ul class="service-grid">
-					{site.services.map((service) => (
-						<li class="card service-card">
-							<ItemHeading>{service.title}</ItemHeading>
-							<p>{service.description}</p>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-	)
-}
+<section class="section section-surface">
+	<div class="wrap">
+		<h2>{site.servicesHeading}</h2>
+		<ul class="rule-grid">
+			{
+				site.services.map((service) => (
+					<li class="rule-card">
+						<img
+							class:list={{ contain: service.image.fit === "contain" }}
+							src={service.image.src}
+							alt={service.image.alt}
+						/>
+						<h3>{service.title}</h3>
+						<p>{service.summary}</p>
+						<a href={service.href}>{service.linkLabel}</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

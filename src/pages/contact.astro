@@ -1,16 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site";
 import ContactDetails from "../components/ContactDetails.astro";
 import ContactForm from "../components/ContactForm.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="Contact">
+<BaseLayout title={site.contact.title}>
 	<section class="page-section">
 		<div class="wrap">
-			<h1>Contact</h1>
-			<p class="lede">{site.tagline}</p>
-			<div class="contact-layout">
+			<h1 class="block-title">{site.contact.title}</h1>
+			<div class="contact-layout" style="margin-top: 2rem">
 				<ContactDetails />
 				<ContactForm />
 			</div>

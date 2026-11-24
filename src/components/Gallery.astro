@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section">
+	<div class="wrap">
+		<h2>{site.galleryHeading}</h2>
+		<p class="lede">{site.galleryIntro}</p>
+		<ul class="gallery-grid">
+			{
+				site.gallery.map((item) => (
+					<li>
+						<figure>
+							<img src={item.image.src} alt={item.image.alt} />
+							<figcaption>{item.caption}</figcaption>
+						</figure>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
