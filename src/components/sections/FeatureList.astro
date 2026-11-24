@@ -10,7 +10,7 @@ const { items, variant = "list" } = Astro.props;
 <ul class:list={["feature-list", variant === "cards" && "is-cards"]}>
 	{
 		items.map((item, index) => (
-			<li>
+			<li data-reveal={variant === "cards" ? "" : undefined}>
 				{variant === "cards" && (
 					<span class="step-index" aria-hidden="true">
 						{String(index + 1).padStart(2, "0")}

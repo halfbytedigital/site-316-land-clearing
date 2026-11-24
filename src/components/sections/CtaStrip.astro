@@ -1,5 +1,6 @@
 ---
 import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
 
 interface Props {
 	title: string | string[];
@@ -7,30 +8,18 @@ interface Props {
 	label: string;
 	surface?: boolean;
 	tone?: "default" | "green";
-	layout?: "band" | "card";
 	eyebrow?: string;
 }
 
-const { title, href, label, surface = false, tone = "default", layout = "band", eyebrow: eyebrowProp } = Astro.props;
+const { title, href, label, surface = false, tone = "default", eyebrow = "" } = Astro.props;
 const lines = Array.isArray(title) ? title : [title];
-const eyebrow =
-	eyebrowProp?.trim() ||
-	lines[0]
-		.replace(/[?.!,]/g, "")
-		.trim()
-		.split(/\s+/)
-		.slice(0, 3)
-		.join(" ");
 ---
 
-<section
-	class:list={["cta-strip", { "band-surface": surface, "is-green": tone === "green", "is-card": layout === "card" }]}
-	data-reveal
->
+<section class:list={["cta-strip", "is-card", { "band-surface": surface, "is-green": tone === "green" }]}>
 	<Container>
-		<div class="cta-strip-inner">
+		<div class="cta-strip-inner" data-reveal>
 			<div>
-				{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+				{eyebrow.trim() && <Eyebrow label={eyebrow} />}
 				<h2>
 					{
 						lines.map((line, index) => (
@@ -42,7 +31,7 @@ const eyebrow =
 					}
 				</h2>
 			</div>
-			<a class:list={["btn", layout === "band" && "btn-outline"]} href={href}>{label}</a>
+			<a class="btn" href={href}>{label}</a>
 		</div>
 	</Container>
 </section>

@@ -1,0 +1,70 @@
+---
+import { visibleReviews, type AboutReview } from "../../data/about";
+
+interface Props {
+	reviews?: AboutReview[];
+}
+
+const reviews = Astro.props.reviews ?? visibleReviews();
+const featured = reviews.slice(0, 3);
+const more = reviews.slice(3);
+
+function showStars(source: string) {
+	return source === "Google" || source.startsWith("Google ");
+}
+---
+
+{
+	featured.length > 0 && (
+		<ul class="review-cards">
+			{featured.map((review) => (
+				<li data-reveal>
+					<blockquote>
+						{showStars(review.source) && (
+							<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
+								{"★".repeat(review.rating)}
+							</span>
+						)}
+						<p>{review.text}</p>
+						<footer>
+							{review.name}
+							{review.source && <span class="review-source">{review.source}</span>}
+						</footer>
+					</blockquote>
+				</li>
+			))}
+			{more.map((review) => (
+				<li class="is-extra" data-reveal>
+					<blockquote>
+						{showStars(review.source) && (
+							<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
+								{"★".repeat(review.rating)}
+							</span>
+						)}
+						<p>{review.text}</p>
+						<footer>
+							{review.name}
+							{review.source && <span class="review-source">{review.source}</span>}
+						</footer>
+					</blockquote>
+				</li>
+			))}
+		</ul>
+	)
+}
+{
+	more.length > 0 && (
+		<button class="review-more" type="button" aria-expanded="false">
+			More reviews
+		</button>
+	)
+}
+
+<script>
+	const button = document.querySelector(".review-more");
+	const list = document.querySelector(".review-cards");
+	button?.addEventListener("click", () => {
+		const open = list?.classList.toggle("is-open") ?? false;
+		button.setAttribute("aria-expanded", String(open));
+	});
+</script>

@@ -6,10 +6,14 @@ const multiple = site.comparisons.length > 1;
 ---
 
 <section class="section">
-	<div class="wrap">
-		<h2>{site.galleryHeading}</h2>
+	<div class="container">
+		<div data-reveal>
+			<h2>{site.galleryHeading}</h2>
+		</div>
 		<p class="lede">{site.galleryIntro}</p>
 		<div class="compare" data-compare>
+			<figure class="photo compare-photo" data-reveal>
+			<div class="photo-frame">
 			<div class="compare-frame">
 				<img
 					data-after
@@ -39,6 +43,8 @@ const multiple = site.comparisons.length > 1;
 					aria-label="Drag to compare before and after"
 				/>
 			</div>
+			</div>
+			</figure>
 			{
 				multiple && (
 			<div class="compare-tabs" role="group" aria-label="Jobs">

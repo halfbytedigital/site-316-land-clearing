@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { site } from "../data/site";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import MobileContactBar from "../components/sections/MobileContactBar.astro";
 
 interface Props {
 	title?: string;
@@ -13,7 +14,9 @@ interface Props {
 const { title, documentTitle: fullTitle, description } = Astro.props;
 const documentTitle =
 	fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Forestry Mulching in ${site.city}`);
-const metaDescription = description?.trim() || site.tagline;
+const metaDescription = (description?.trim() || site.tagline).slice(0, 155);
+const showContactBar = Astro.url.pathname.replace(/\/$/, "") !== "/contact";
+const textHref = site.phone.href.replace(/^tel:/, "sms:");
 const ogImage = new URL(site.heroImage.src, site.url).href;
 const pageUrl = new URL(Astro.url.pathname, site.url).href;
 
@@ -53,6 +56,7 @@ const theme = Object.entries(site.colors)
 			<slot />
 		</main>
 		<Footer />
+		{showContactBar && <MobileContactBar callHref={site.phone.href} textHref={textHref} />}
 		<script>
 			const nodes = document.querySelectorAll("[data-reveal]");
 			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

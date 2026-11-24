@@ -1,6 +1,7 @@
 ---
 import type { SiteImage } from "../../data/site";
 import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
 import Photo from "./Photo.astro";
 
 interface Props {
@@ -56,7 +57,8 @@ const caption = sideCaption?.trim() ?? "";
 	}
 	<Container class="hero-block-inner" reveal={split}>
 		<div class="hero-block-copy">
-			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<div data-reveal>
+			{eyebrow?.trim() && <Eyebrow label={eyebrow} />}
 			<h1>
 				{
 					lines.map((line, index) => (
@@ -67,6 +69,7 @@ const caption = sideCaption?.trim() ?? "";
 					))
 				}
 			</h1>
+			</div>
 			{detail?.trim() && <p class="hero-block-detail">{detail}</p>}
 			{ledes.map((paragraph) => <p class="hero-block-lede">{paragraph}</p>)}
 			{

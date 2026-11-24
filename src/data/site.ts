@@ -64,7 +64,7 @@ export const site = {
 	email: "",
 	city: "Chattanooga",
 	serviceArea: "Chattanooga, TN and up to 100 miles around.",
-	eyebrow: "Your vision. Our passion.",
+	eyebrow: "Forestry mulching · Chattanooga",
 	headline: ["We go where", "they can't."],
 	tagline:
 		"Land clearing and forestry mulching on slopes up to 65 degrees, within 100 miles of Chattanooga.",
@@ -80,7 +80,7 @@ export const site = {
 	highlight: {
 		stat: "65°",
 		title: "Steep ground is our ground.",
-		body: "We are the tri-state area's go-to crew for land clearing and forestry mulching. Our tracked equipment climbs terrain that stalls a dozer, so brow clearing, hillsides and right-of-way maintenance get done in one clean pass.",
+		body: "We do land clearing and forestry mulching around Chattanooga. Our tracked equipment climbs terrain that stalls a dozer, so brow clearing, hillsides and right-of-way maintenance get done in one clean pass.",
 		linkLabel: "See what we clear",
 		href: "/services",
 		image: {
@@ -116,7 +116,7 @@ export const site = {
 				"Trees, brush and vines ground to mulch right where they stand. No burn piles, no hauling.",
 			description:
 				"A tracked mulcher grinds standing trees, brush and vines into a layer of mulch on the spot. One machine, one pass, no burn piles and no debris to haul away.",
-			linkLabel: "How mulching works",
+			linkLabel: "Forestry mulching →",
 			href: "/services#forestry-mulching",
 			image: {
 				src: "/images/home-a.jpg",
@@ -132,7 +132,7 @@ export const site = {
 				"Take back overgrown lots and tree lines while the trees you want to keep stay standing.",
 			description:
 				"Overgrown lots, fence lines and tree lines opened up while the trees worth keeping stay standing.",
-			linkLabel: "See services",
+			linkLabel: "Underbrush clearing →",
 			href: "/services#underbrush-clearing",
 			image: {
 				src: "/images/action.jpg",
@@ -148,7 +148,7 @@ export const site = {
 				"A cleared, workable pad for builders and homeowners, ready for the surveyor and the excavator.",
 			description:
 				"Cleared and workable ground for homes and outbuildings, ready for the surveyor and the excavator.",
-			linkLabel: "See services",
+			linkLabel: "Site prep →",
 			href: "/services#new-construction-site-prep",
 			image: {
 				src: "/images/about-2.jpg",
@@ -164,7 +164,7 @@ export const site = {
 				"Acreage opened up on schedule for developers, contractors and property managers.",
 			description:
 				"Larger acreage opened on schedule for developers, contractors and property managers.",
-			linkLabel: "See services",
+			linkLabel: "Commercial prep →",
 			href: "/services#commercial-site-prep",
 			image: {
 				src: "/images/home-b.jpg",
@@ -180,7 +180,7 @@ export const site = {
 				"Utility corridors, fence lines and access roads cut back and kept maintainable.",
 			description:
 				"Utility corridors, easements and access roads cut back and kept maintainable, including brow clearing on steep banks.",
-			linkLabel: "See services",
+			linkLabel: "Right-of-way →",
 			href: "/services#right-of-way-clearing",
 			image: {
 				src: "/images/home-b.jpg",
@@ -194,7 +194,7 @@ export const site = {
 			title: "Stump grinding and removal",
 			summary: "Handled by our sister company, Scenic City Stump Grinding.",
 			description: "Handled by our sister company, Scenic City Stump Grinding.",
-			linkLabel: "Visit Scenic City",
+			linkLabel: "Scenic City Stump Grinding →",
 			href: "/stump-grinding",
 			image: {
 				src: "/images/about-3.jpg",
@@ -274,10 +274,6 @@ export const site = {
 			title: "Healthier ground",
 			description:
 				"Mulch protects soil from erosion, feeds it as it breaks down, and keeps invasive growth from taking over.",
-		},
-		{
-			title: "Higher property value",
-			description: "Open, managed land shows better, builds easier and is easier to sell.",
 		},
 	] satisfies SitePoint[],
 	testimonials: [

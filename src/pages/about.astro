@@ -7,7 +7,9 @@ import FeatureList from "../components/sections/FeatureList.astro";
 import SplitSection from "../components/sections/SplitSection.astro";
 import CtaStrip from "../components/sections/CtaStrip.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
-import MobileContactBar from "../components/sections/MobileContactBar.astro";
+import Eyebrow from "../components/sections/Eyebrow.astro";
+import GoogleBadge from "../components/sections/GoogleBadge.astro";
+import ReviewCards from "../components/sections/ReviewCards.astro";
 import {
 	about,
 	aboutPhone,
@@ -23,14 +25,6 @@ const caption = crewCaption(about.owners);
 const crewPhoto = { ...about.crewImage, alt: crewAlt(about.owners, about.crewImage.alt) };
 const specs = machineSpecs();
 const reviews = visibleReviews();
-const featuredReviews = reviews.slice(0, 3);
-const moreReviews = reviews.slice(3);
-const googleUrl = filled(about.google.url) ? about.google.url : "";
-const googleBadge =
-	about.google.rating != null && about.google.count != null
-		? `★ ${about.google.rating.toFixed(1)} on Google · ${about.google.count} reviews`
-		: "";
-const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 ---
 
 <BaseLayout documentTitle={about.documentTitle} description={about.description}>
@@ -52,7 +46,7 @@ const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 	</PageHero>
 	<section class="band band-surface">
 		<Container class="band-copy" reveal>
-			<p class="eyebrow">Process</p>
+			<Eyebrow label="Process" />
 			<h2>{about.howWeWork.title}</h2>
 			{about.howWeWork.note.trim() && <p class="band-note">{about.howWeWork.note}</p>}
 			<FeatureList variant="cards" items={about.howWeWork.steps} />
@@ -72,73 +66,24 @@ const textHref = aboutPhone.href.replace(/^tel:/, "sms:");
 		)
 	}
 	<CtaStrip
-		layout="card"
 		eyebrow="Next step"
 		title={about.walkthroughTitle}
 		href={about.ctaHref}
 		label={about.walkthroughLabel}
 	/>
 	{
-		(reviews.length > 0 || googleUrl) && (
+		reviews.length > 0 && (
 			<section class="band band-surface">
 				<Container class="band-copy" reveal>
-					<p class="eyebrow">Customers</p>
-					<h2>{about.reviewsTitle}</h2>
-					{googleUrl && googleBadge && (
-						<a class="review-badge" href={googleUrl} target="_blank" rel="noopener noreferrer">
-							{googleBadge}
-						</a>
-					)}
-					{featuredReviews.length > 0 && (
-						<ul class="review-cards">
-							{featuredReviews.map((review) => (
-								<li>
-									<blockquote>
-										<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
-											{"★".repeat(review.rating)}
-										</span>
-										<p>{review.text}</p>
-										<footer>
-											{review.name}
-											{filled(review.source) && <span class="review-source">{review.source}</span>}
-										</footer>
-									</blockquote>
-								</li>
-							))}
-							{moreReviews.map((review) => (
-								<li class="is-extra">
-									<blockquote>
-										<span class="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
-											{"★".repeat(review.rating)}
-										</span>
-										<p>{review.text}</p>
-										<footer>
-											{review.name}
-											{filled(review.source) && <span class="review-source">{review.source}</span>}
-										</footer>
-									</blockquote>
-								</li>
-							))}
-						</ul>
-					)}
-					{moreReviews.length > 0 && (
-						<button class="review-more" type="button" aria-expanded="false">
-							More reviews
-						</button>
-					)}
+					<div data-reveal>
+						<Eyebrow label="Customers" />
+						<h2>{about.reviewsTitle}</h2>
+					</div>
+					<GoogleBadge />
+					<ReviewCards reviews={reviews} />
 				</Container>
 			</section>
 		)
 	}
 	<ClosingCta />
-	<MobileContactBar callHref={aboutPhone.href} textHref={textHref} quoteHref={about.ctaHref} />
 </BaseLayout>
-
-<script>
-	const button = document.querySelector(".review-more");
-	const list = document.querySelector(".review-cards");
-	button?.addEventListener("click", () => {
-		const open = list?.classList.toggle("is-open") ?? false;
-		button.setAttribute("aria-expanded", String(open));
-	});
-</script>

@@ -5,24 +5,37 @@ import Highlight from "../components/Highlight.astro";
 import ServiceList from "../components/ServiceList.astro";
 import Gallery from "../components/Gallery.astro";
 import Benefits from "../components/Benefits.astro";
-import Testimonials from "../components/Testimonials.astro";
+import Container from "../components/sections/Container.astro";
+import Eyebrow from "../components/sections/Eyebrow.astro";
+import GoogleBadge from "../components/sections/GoogleBadge.astro";
+import ReviewCards from "../components/sections/ReviewCards.astro";
 import CtaStrip from "../components/sections/CtaStrip.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
+import { about } from "../data/about";
 import { site } from "../data/site";
 ---
 
-<BaseLayout>
+<BaseLayout description={site.tagline}>
 	<Hero />
 	<Highlight />
 	<ServiceList />
 	<Gallery />
 	<Benefits />
-	<Testimonials />
 	<CtaStrip
+		eyebrow={site.partner.eyebrow}
 		title={site.partner.titleLines}
 		href={site.partner.href}
 		label={site.partner.linkLabel}
-		tone="green"
 	/>
-	<ClosingCta />
+	<section class="band band-surface">
+		<Container class="band-copy">
+			<div data-reveal>
+				<Eyebrow label="Customers" />
+				<h2>{about.reviewsTitle}</h2>
+			</div>
+			<GoogleBadge />
+			<ReviewCards />
+		</Container>
+	</section>
+	<ClosingCta eyebrow="Next step" />
 </BaseLayout>

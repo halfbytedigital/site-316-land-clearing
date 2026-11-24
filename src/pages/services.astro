@@ -8,7 +8,7 @@ import ClosingCta from "../components/sections/ClosingCta.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout documentTitle={site.servicesPage.documentTitle}>
+<BaseLayout documentTitle={site.servicesPage.documentTitle} description={site.servicesPage.lede}>
 	<PageHero
 		variant="image"
 		title={site.servicesPage.title}
@@ -25,6 +25,7 @@ import { site } from "../data/site";
 		features={site.reasons}
 	/>
 	<CtaStrip
+		eyebrow={site.partner.eyebrow}
 		title={site.partner.servicesTitle}
 		href={site.partner.href}
 		label={site.partner.linkLabel}

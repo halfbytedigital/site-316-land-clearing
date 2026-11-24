@@ -1,0 +1,17 @@
+---
+import { about } from "../../data/about";
+
+const url = about.google.url?.trim() ?? "";
+const label =
+	url && about.google.rating != null && about.google.count != null
+		? `★ ${about.google.rating.toFixed(1)} on Google · ${about.google.count} reviews`
+		: "";
+---
+
+{
+	label && (
+		<a class="review-badge" href={url} target="_blank" rel="noopener">
+			{label}
+		</a>
+	)
+}

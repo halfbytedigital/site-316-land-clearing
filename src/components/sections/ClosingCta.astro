@@ -1,26 +1,24 @@
 ---
 import { site } from "../../data/site";
 import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
 
 interface Props {
 	title?: string;
 	body?: string;
+	eyebrow?: string;
 }
 
-const { title = site.cta.title, body = site.cta.body } = Astro.props;
-const eyebrow = title
-	.replace(/[?.!,]/g, "")
-	.trim()
-	.split(/\s+/)
-	.slice(0, 3)
-	.join(" ");
+const { title = site.cta.title, body = site.cta.body, eyebrow = "" } = Astro.props;
 ---
 
-<section class="closing-cta" data-reveal>
+<section class="closing-cta">
 	<Container>
-		{eyebrow && <p class="eyebrow">{eyebrow}</p>}
-		<h2>{title}</h2>
-		{body && <p>{body}</p>}
+		<div data-reveal>
+			{eyebrow.trim() && <Eyebrow label={eyebrow} />}
+			<h2>{title}</h2>
+			{body && <p>{body}</p>}
+		</div>
 		<div class="actions">
 			<a class="btn" href="/contact">{site.primaryCta}</a>
 			<a class="closing-phone" href={site.phone.href}>or call {site.phone.display}</a>

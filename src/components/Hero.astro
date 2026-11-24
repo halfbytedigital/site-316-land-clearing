@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import Eyebrow from "./sections/Eyebrow.astro";
 ---
 
 <section class="hero">
@@ -11,17 +12,19 @@ import { site } from "../data/site";
 			height={site.heroImage.height}
 		/>
 	</div>
-	<div class="hero-copy">
-		<p class="kicker">{site.eyebrow}</p>
-		<h1>
-			{site.headline.map((line, index) => (
-				<>
-					{index > 0 && <br />}
-					{line}
-				</>
-			))}
-		</h1>
-		<p class="hero-lede">{site.tagline}</p>
+	<div class="container hero-copy">
+		<div data-reveal>
+			<Eyebrow label={site.eyebrow} />
+			<h1>
+				{site.headline.map((line, index) => (
+					<>
+						{index > 0 && <br />}
+						{line}
+					</>
+				))}
+			</h1>
+			<p class="hero-lede">{site.tagline}</p>
+		</div>
 		<div class="actions">
 			<a class="btn" href="/contact">{site.primaryCta}</a>
 			<a class="phone-link" href={site.phone.href}>{site.phone.display}</a>

@@ -6,9 +6,10 @@ import ContactForm from "../components/ContactForm.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout documentTitle={site.contact.documentTitle}>
+<BaseLayout documentTitle={site.contact.documentTitle} description={site.contact.lede}>
 	<section class="band contact-page">
 		<Container>
+			<div data-reveal>
 			<h1>
 				{
 					site.contact.titleLines.map((line, index) => (
@@ -20,6 +21,7 @@ import { site } from "../data/site";
 				}
 			</h1>
 			<p class="hero-block-lede">{site.contact.lede}</p>
+			</div>
 			<div class="contact-columns">
 				<ContactDetails />
 				<div class="contact-form-col">

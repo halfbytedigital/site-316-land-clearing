@@ -23,7 +23,7 @@ const {
 const label = caption.trim();
 ---
 
-<figure class:list={["photo", className, ratio === "portrait" && "is-portrait"]}>
+<figure class:list={["photo", className, ratio === "portrait" && "is-portrait"]} data-reveal>
 	<div class="photo-frame">
 		<img src={src} alt={alt} width={width} height={height} loading={loading} />
 	</div>

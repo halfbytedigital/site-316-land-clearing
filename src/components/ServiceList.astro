@@ -3,12 +3,17 @@ import { site } from "../data/site";
 ---
 
 <section class="section section-surface">
-	<div class="wrap">
-		<h2>{site.servicesHeading}</h2>
-		<ul class="rule-grid">
+	<div class="container">
+		<div data-reveal>
+			<h2>{site.servicesHeading}</h2>
+		</div>
+		<ul class="feature-list is-cards is-services">
 			{
-				site.services.map((service) => (
-					<li class="rule-card">
+				site.services.map((service, index) => (
+					<li data-reveal>
+						<span class="step-index" aria-hidden="true">
+							{String(index + 1).padStart(2, "0")}
+						</span>
 						<h3>{service.title}</h3>
 						<p>{service.summary}</p>
 						<a href={service.href}>{service.linkLabel}</a>

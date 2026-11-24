@@ -1,6 +1,7 @@
 ---
 import type { SiteImage, SitePoint } from "../../data/site";
 import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
 import FeatureList from "./FeatureList.astro";
 import Photo from "./Photo.astro";
 
@@ -15,6 +16,8 @@ interface Props {
 	specs?: { label: string; value: string }[];
 	columns?: "even" | "image-heavy";
 	eyebrow?: string;
+	link?: { label: string; href: string };
+	stat?: string;
 }
 
 const {
@@ -27,24 +30,16 @@ const {
 	features,
 	specs,
 	columns = "even",
-	eyebrow: eyebrowProp,
+	eyebrow = "",
+	link,
+	stat = "",
 } = Astro.props;
 
 const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
 const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.trim());
-const eyebrow =
-	eyebrowProp?.trim() ||
-	title
-		.replace(/[?.!,]/g, "")
-		.trim()
-		.split(/\s+/)
-		.slice(0, 3)
-		.join(" ");
-const singleLine =
-	paragraphs.length === 1 && !(features && features.length > 0) && specRows.length === 0;
 ---
 
-<section class:list={["band", { "band-surface": surface }]} data-reveal>
+<section class:list={["band", { "band-surface": surface }]}>
 	<Container>
 		<div
 			class="split-block"
@@ -52,37 +47,16 @@ const singleLine =
 			data-columns={image ? columns : "even"}
 		>
 			<div class="split-copy">
-				{eyebrow && <p class="eyebrow">{eyebrow}</p>}
-				<h2>{title}</h2>
-				{
-					singleLine ? (
-						<dl class="spec-list">
-							{paragraphs.map((line) => {
-								const splitAt = line.indexOf(":");
-								if (splitAt > 0) {
-									return (
-										<div>
-											<dt>{line.slice(0, splitAt).trim()}</dt>
-											<dd>{line.slice(splitAt + 1).trim()}</dd>
-										</div>
-									);
-								}
-								return (
-									<div>
-										<dt>{line}</dt>
-									</div>
-								);
-							})}
-						</dl>
-					) : (
-						paragraphs.map((paragraph) => (
-							<p class={specRows.length > 0 ? "spec-lead" : undefined}>{paragraph}</p>
-						))
-					)
-				}
+				<div data-reveal>
+					{eyebrow.trim() && <Eyebrow label={eyebrow} />}
+					{stat.trim() && <p class="split-stat">{stat}</p>}
+					<h2>{title}</h2>
+				</div>
+				{paragraphs.map((paragraph) => <p class={specRows.length > 0 ? "spec-lead" : undefined}>{paragraph}</p>)}
+				{link?.label && link.href && <a class="text-link" href={link.href}>{link.label}</a>}
 				{
 					specRows.length > 0 && (
-						<dl class="spec-list">
+						<dl class="spec-list is-specs">
 							{specRows.map((row) => (
 								<div>
 									<dt>{row.label}</dt>

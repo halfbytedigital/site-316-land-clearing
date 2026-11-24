@@ -5,9 +5,9 @@ import { site } from "../data/site";
 {
 	site.testimonials.length > 0 && (
 		<section class="section">
-			<div class="wrap">
+			<div class="container">
 				{site.testimonials.map((item) => (
-					<blockquote class="quote">
+					<blockquote class="quote" data-reveal>
 						<p>"{item.quote}"</p>
 						<footer>{item.name}</footer>
 					</blockquote>
