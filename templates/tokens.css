@@ -1,0 +1,114 @@
+/* tokens.css — the token contract (see skills/design-foundation/SKILL.md, Section C).
+   Copy to sites/<slug>/src/styles/tokens.css and replace every value marked CHANGE with the brand-kit output.
+   Keep every name. Components read only these. */
+:root {
+  /* Color: CHANGE all, then record contrast in brief/brand.md */
+  --color-bg: #ffffff;
+  --color-surface: #f5f4f0;
+  --color-surface-2: #ebe9e2;
+  --color-text: #1b1c1e;
+  --color-muted: #5b5e63;            /* ≥ 4.5:1 on bg and surface */
+  --color-line: #dcd9d1;             /* dividers; input borders use --color-line-strong */
+  --color-line-strong: #8a8d92;      /* ≥ 3:1 */
+  --color-primary: #c2410c;
+  --color-primary-strong: #9a3412;   /* button fill if on-primary fails on primary */
+  --color-on-primary: #ffffff;       /* ≥ 4.5:1 on the button fill */
+  --color-primary-tint: #fdf1ea;
+  --color-accent-2: #1f4d3a;         /* optional support color */
+  --color-focus: #1d4ed8;            /* ≥ 3:1 vs bg and surface */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --scrim: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .65) 100%);
+
+  /* Type: CHANGE families and weights */
+  --font-display: "Newsreader", "Source Serif 4", ui-serif, Georgia, serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --weight-body: 400;
+  --weight-bold: 650;
+  --weight-display: 700;
+
+  /* Fluid scale: 390px → 1440px.
+     Body (--step-0) is 16px minimum (16 → 18). Meta (--step--1) is 14px minimum (14 → 15).
+     Never ship type smaller than 14px. Drama comes from --step-display (default for trades and builders: 56–72px at 1440; luxury-modern up to 120px when the plan names it), not tiny meta. */
+  --step--1: clamp(0.875rem, 0.852rem + 0.095vw, 0.9375rem); /* 14 → 15 */
+  --step-0:  clamp(1rem, 0.954rem + 0.190vw, 1.125rem);       /* 16 → 18 */
+  --step-1:  clamp(1.1875rem, 1.071rem + 0.476vw, 1.5rem);
+  --step-2:  clamp(1.4375rem, 1.229rem + 0.857vw, 2rem);
+  --step-3:  clamp(1.75rem, 1.402rem + 1.429vw, 2.6875rem);
+  --step-4:  clamp(2.0625rem, 1.505rem + 2.286vw, 3.5625rem);
+  --step-5:  clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
+  /* Display default for trades and builders: 40px at 390 → 72px at 1440 (56–72px band).
+     Luxury-modern / Eppright knob (only when the plan names it):
+     --step-display: clamp(3rem, 1.25rem + 5.9vw, 7.5rem);  /* ~48px → up to 120px */
+     Tight leading (~1.1) and slight negative tracking (−0.02em) are required. Prefer two-line breaks. */
+  --step-display: clamp(2.5rem, 6vw, 4.5rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-eyebrow: 0.12em;
+  --tracking-display: -0.02em;
+  --measure: 65ch;
+
+  /* Space (8pt) */
+  --space-3xs: 4px;  --space-2xs: 8px;  --space-xs: 12px; --space-s: 16px;
+  --space-m: 24px;   --space-l: 32px;   --space-xl: 40px; --space-2xl: 48px;
+  --space-3xl: 64px; --space-4xl: 80px; --space-5xl: 96px; --space-6xl: 128px; --space-7xl: 160px;
+
+  /* Layout */
+  --container: 1240px;
+  --container-narrow: 720px;
+  --container-wide: 1440px;
+  --gutter: 16px;
+  --section-pad: 64px;
+  --section-pad-tight: 48px;
+  --section-pad-loose: 80px;
+  --header-h: 64px;
+  --actionbar-h: 64px;
+
+  /* Shape: CHANGE per radius knob */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 2px 8px rgb(0 0 0 / .06);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / .10);
+
+  /* Controls */
+  --btn-h: 52px;
+  --btn-pad-x: 32px;
+  --input-h: 48px;
+
+  /* Motion: CHANGE per motion knob (calm / crisp / bold). motion.css also
+     overrides --reveal-y, --dur-hero, --dur-reveal, --stagger, --parallax-max. */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-reveal: 700ms;
+  --dur-hero: 900ms;
+  --dur-count: 1200ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-reveal: cubic-bezier(.22, 1, .36, 1);
+  --reveal-y: 1.25rem;
+  --reveal-scale: 1;
+  --stagger: 65ms;
+  --parallax-max: 8%;
+}
+
+@media (min-width: 640px)  { :root { --gutter: 24px; } }
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+    --section-pad: 96px;
+    --section-pad-tight: 64px;
+    --section-pad-loose: 128px;
+    --header-h: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-reveal: 0ms; }
+}
