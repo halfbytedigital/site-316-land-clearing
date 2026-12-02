@@ -10,6 +10,7 @@ import ClosingCta from "../components/sections/ClosingCta.astro";
 import Eyebrow from "../components/sections/Eyebrow.astro";
 import GoogleBadge from "../components/sections/GoogleBadge.astro";
 import ReviewCards from "../components/sections/ReviewCards.astro";
+import SlopeGauge from "../components/SlopeGauge.astro";
 import {
 	about,
 	aboutPhone,
@@ -62,7 +63,9 @@ const reviews = visibleReviews();
 				image={about.equipment.image ?? undefined}
 				imageSide="left"
 				columns="image-heavy"
-			/>
+			>
+				<SlopeGauge slot="spec-aside" />
+			</SplitSection>
 		)
 	}
 	<CtaStrip

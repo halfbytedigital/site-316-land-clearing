@@ -3,6 +3,23 @@ import { site } from "../data/site";
 import Eyebrow from "./sections/Eyebrow.astro";
 ---
 
+<script is:inline>
+	(function () {
+		try {
+			var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			var seen = sessionStorage.getItem("316-hero-cleared") === "1";
+			if (!reduce && !seen) {
+				document.documentElement.dataset.heroClear = "play";
+				sessionStorage.setItem("316-hero-cleared", "1");
+			} else {
+				document.documentElement.dataset.heroClear = "skip";
+			}
+		} catch (error) {
+			document.documentElement.dataset.heroClear = "skip";
+		}
+	})();
+</script>
+
 <section class="hero">
 	<div class="hero-media">
 		<img
@@ -10,8 +27,11 @@ import Eyebrow from "./sections/Eyebrow.astro";
 			alt={site.heroImage.alt}
 			width={site.heroImage.width}
 			height={site.heroImage.height}
+			loading="eager"
+			fetchpriority="high"
 		/>
 	</div>
+	<div class="hero-brush" aria-hidden="true"></div>
 	<div class="container hero-copy">
 		<div data-reveal>
 			<Eyebrow label={site.eyebrow} />
@@ -31,3 +51,12 @@ import Eyebrow from "./sections/Eyebrow.astro";
 		</div>
 	</div>
 </section>
+<script is:inline>
+	(function () {
+		var brush = document.querySelector(".hero-brush");
+		if (!brush) return;
+		brush.addEventListener("animationend", function () {
+			brush.classList.add("is-cleared");
+		});
+	})();
+</script>

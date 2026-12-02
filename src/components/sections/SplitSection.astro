@@ -39,6 +39,7 @@ const {
 
 const paragraphs = body == null ? [] : Array.isArray(body) ? body : [body];
 const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.trim());
+const specAside = Astro.slots.has("spec-aside");
 ---
 
 <section class:list={["band", { "band-surface": surface }]}>
@@ -58,7 +59,14 @@ const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.tri
 				{paragraphs.map((paragraph) => <p class={specRows.length > 0 ? "spec-lead" : undefined}>{paragraph}</p>)}
 				{link?.label && link.href && <a class="text-link" href={link.href}>{link.label}</a>}
 				{
-					specRows.length > 0 && (
+					specAside && (
+						<div class="spec-gauge-aside">
+							<slot name="spec-aside" />
+						</div>
+					)
+				}
+				{
+					specRows.length > 0 && !specAside && (
 						<dl class="spec-list is-specs">
 							{specRows.map((row) => (
 								<div>
@@ -87,6 +95,18 @@ const specRows = (specs ?? []).filter((row) => row.label.trim() && row.value.tri
 							<slot />
 						</div>
 					)
+				)
+			}
+			{
+				specAside && specRows.length > 0 && (
+					<dl class="spec-list is-specs machine-specs">
+						{specRows.map((row) => (
+							<div>
+								<dt>{row.label}</dt>
+								<dd>{row.value}</dd>
+							</div>
+						))}
+					</dl>
 				)
 			}
 		</div>

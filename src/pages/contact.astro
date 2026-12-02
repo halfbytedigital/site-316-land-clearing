@@ -4,6 +4,7 @@ import Container from "../components/sections/Container.astro";
 import Eyebrow from "../components/sections/Eyebrow.astro";
 import ContactDetails from "../components/ContactDetails.astro";
 import ContactForm from "../components/ContactForm.astro";
+import Estimator from "../components/Estimator.astro";
 import { site } from "../data/site";
 ---
 
@@ -24,6 +25,7 @@ import { site } from "../data/site";
 			</h1>
 			<p class="hero-block-lede">{site.contact.lede}</p>
 			</div>
+			<Estimator placement="contact" />
 			<div class="contact-columns">
 				<ContactDetails />
 				<div class="contact-form-col">

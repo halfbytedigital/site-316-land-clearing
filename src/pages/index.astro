@@ -10,6 +10,7 @@ import Eyebrow from "../components/sections/Eyebrow.astro";
 import GoogleBadge from "../components/sections/GoogleBadge.astro";
 import ReviewCards from "../components/sections/ReviewCards.astro";
 import CtaStrip from "../components/sections/CtaStrip.astro";
+import Estimator from "../components/Estimator.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import { about } from "../data/about";
 import { site } from "../data/site";
@@ -20,13 +21,7 @@ import { site } from "../data/site";
 	<Highlight />
 	<ServiceList />
 	<Gallery />
-	<Benefits />
-	<CtaStrip
-		eyebrow={site.partner.eyebrow}
-		title={site.partner.titleLines}
-		href={site.partner.href}
-		label={site.partner.linkLabel}
-	/>
+	<Estimator />
 	<section class="band band-surface">
 		<Container class="band-copy">
 			<div data-reveal>
@@ -37,5 +32,12 @@ import { site } from "../data/site";
 			<ReviewCards />
 		</Container>
 	</section>
+	<Benefits />
 	<ClosingCta eyebrow="Next step" />
+	<CtaStrip
+		eyebrow={site.partner.eyebrow}
+		title={site.partner.titleLines}
+		href={site.partner.href}
+		label={site.partner.linkLabel}
+	/>
 </BaseLayout>

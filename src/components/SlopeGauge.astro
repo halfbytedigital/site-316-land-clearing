@@ -1,0 +1,259 @@
+---
+import { slopeBand } from "../data/slope";
+
+const ticks = [0, 15, 30, 45, 60, 75, 90];
+const initialBand = slopeBand(65);
+const cx = 160;
+const cy = 112;
+const arcR = 84;
+
+function point(slope: number, radius: number) {
+	const rad = Math.PI * (1 - slope / 90);
+	return {
+		x: Number((cx + radius * Math.cos(rad)).toFixed(1)),
+		y: Number((cy - radius * Math.sin(rad)).toFixed(1)),
+	};
+}
+
+const hitOuter = 116;
+const hitInner = 54;
+const maxTickIn = point(65, 86);
+const maxTickOut = point(65, 98);
+const maxLabel = point(65, 114);
+const hit = {
+	outerLeft: point(0, hitOuter),
+	outerRight: point(90, hitOuter),
+	innerRight: point(90, hitInner),
+	innerLeft: point(0, hitInner),
+};
+---
+
+<figure
+	class="slope-gauge"
+	data-slope-gauge
+	style="--slope:65"
+	aria-label="Maximum working slope: 65 degrees"
+>
+	<svg viewBox="0 0 320 292" aria-hidden="true">
+		<path class="slope-zone" pathLength="90" d="M 76 112 A 84 84 0 0 1 244 112"></path>
+		<path class="slope-arc" d="M 76 112 A 84 84 0 0 1 244 112"></path>
+		<path class="slope-progress" pathLength="90" d="M 76 112 A 84 84 0 0 1 244 112"></path>
+		<g class="slope-ticks">
+			{
+				ticks.map((tick) => {
+					const major = tick === 0 || tick === 45 || tick === 90;
+					const inner = point(tick, arcR - (major ? 22 : 14));
+					const outer = point(tick, arcR);
+					const label = point(tick, 102);
+					return (
+						<g>
+							<line class={major ? "is-major" : undefined} x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y}></line>
+							<text class={major ? "is-major" : undefined} x={label.x} y={label.y}>
+								{tick}°
+							</text>
+						</g>
+					);
+				})
+			}
+		</g>
+		<g class="slope-max">
+			<line x1={maxTickIn.x} y1={maxTickIn.y} x2={maxTickOut.x} y2={maxTickOut.y}></line>
+			<text class="slope-max" x={maxLabel.x} y={maxLabel.y}>MAX</text>
+		</g>
+		<g class="slope-needle">
+			<line x1={cx} y1={cy} x2={cx - 62} y2={cy}></line>
+			<circle cx={cx} cy={cy} r="5"></circle>
+		</g>
+		<g class="slope-rig">
+			<g transform="translate(0 -26)">
+				<line class="rig-ground" x1="72" y1="240" x2="248" y2="240"></line>
+				<rect class="rig-track" x="112" y="222" width="80" height="16" rx="8"></rect>
+				<g class="rig-wheels">
+					<circle cx="122" cy="230" r="4"></circle>
+					<circle cx="140" cy="230" r="3"></circle>
+					<circle cx="160" cy="230" r="3"></circle>
+					<circle cx="182" cy="230" r="4"></circle>
+				</g>
+				<path class="rig-body" d="M120 222 V204 h46 l12 10 v8 Z"></path>
+				<path class="rig-arm" d="M176 214 L194 218"></path>
+				<rect class="rig-head" x="192" y="210" width="22" height="26" rx="3"></rect>
+				<path class="rig-teeth" d="M214 214 l5 2 -5 2 M214 221 l5 2 -5 2 M214 228 l5 2 -5 2"></path>
+				<line class="rig-antenna" x1="130" y1="204" x2="128" y2="194"></line>
+			</g>
+		</g>
+		<path
+			class="slope-hit"
+			d={`M ${hit.outerLeft.x} ${hit.outerLeft.y} A ${hitOuter} ${hitOuter} 0 0 1 ${hit.outerRight.x} ${hit.outerRight.y} L ${hit.innerRight.x} ${hit.innerRight.y} A ${hitInner} ${hitInner} 0 0 0 ${hit.innerLeft.x} ${hit.innerLeft.y} Z`}
+		></path>
+	</svg>
+	<p class="slope-readout">
+		<span data-slope-value>65°</span>
+		<span data-slope-label>Max working slope</span>
+	</p>
+	<p class="slope-note" id="slope-note" data-slope-note aria-live="polite">{initialBand.text}</p>
+	<div class="slope-try">
+		<label for="slope-try">Drag to try a slope</label>
+		<input
+			id="slope-try"
+			data-slope-range
+			type="range"
+			min="0"
+			max="75"
+			step="1"
+			value="65"
+			aria-valuetext="65 degrees"
+			aria-describedby="slope-note"
+		/>
+	</div>
+</figure>
+
+<script>
+	import { slopeBand } from "../data/slope";
+
+	const gauge = document.querySelector<HTMLElement>("[data-slope-gauge]");
+	const value = gauge?.querySelector<HTMLElement>("[data-slope-value]");
+	const range = gauge?.querySelector<HTMLInputElement>("[data-slope-range]");
+	const label = gauge?.querySelector<HTMLElement>("[data-slope-label]");
+	const note = gauge?.querySelector<HTMLElement>("[data-slope-note]");
+	const svg = gauge?.querySelector<SVGSVGElement>("svg");
+	const hit = gauge?.querySelector<SVGPathElement>(".slope-hit");
+	if (gauge && value && label && range && note && svg && hit && gauge.dataset.bound !== "true") {
+		gauge.dataset.bound = "true";
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const below = gauge.getBoundingClientRect().top >= window.innerHeight;
+		let frame = 0;
+		let held = false;
+		let shownMin = slopeBand(65).min;
+		let pending = slopeBand(65);
+		let fadeTimer = 0;
+
+		const paintNote = (slope: number) => {
+			const band = slopeBand(slope);
+			if (band.min === shownMin) return;
+			shownMin = band.min;
+			pending = band;
+			const swap = () => {
+				note.textContent = pending.text;
+			};
+			if (reduce) {
+				window.clearTimeout(fadeTimer);
+				note.classList.remove("is-fading");
+				swap();
+				return;
+			}
+			if (note.classList.contains("is-fading")) return;
+			note.classList.add("is-fading");
+			fadeTimer = window.setTimeout(() => {
+				swap();
+				note.classList.remove("is-fading");
+			}, 75);
+		};
+
+		const fill = (slope: number) => {
+			range.style.setProperty("--slope-fill", `${(slope / 75) * 100}%`);
+		};
+
+		const setLabel = (slope: number) => {
+			label.textContent = slope === 65 ? "Max working slope" : "Your slope";
+		};
+
+		const applyUser = (slope: number) => {
+			const next = Math.min(75, Math.max(0, Math.round(slope)));
+			held = true;
+			cancelAnimationFrame(frame);
+			gauge.classList.remove("is-playing", "is-armed");
+			gauge.classList.add("is-settled");
+			gauge.classList.toggle("is-over", next > 65);
+			gauge.style.setProperty("--slope", String(next));
+			range.value = String(next);
+			range.setAttribute(
+				"aria-valuetext",
+				next > 65 ? `${next} degrees, past our 65 degree max` : `${next} degrees`,
+			);
+			fill(next);
+			value.textContent = `${next}°`;
+			value.removeAttribute("aria-hidden");
+			setLabel(next);
+			paintNote(next);
+		};
+
+		fill(65);
+		range.addEventListener("input", () => {
+			applyUser(Number(range.value));
+		});
+
+		const slopeFromPointer = (event: PointerEvent) => {
+			const ctm = svg.getScreenCTM();
+			if (!ctm) return 65;
+			const point = svg.createSVGPoint();
+			point.x = event.clientX;
+			point.y = event.clientY;
+			const local = point.matrixTransform(ctm.inverse());
+			const dx = local.x - 160;
+			const dy = 112 - local.y;
+			if (dy < 0) return dx >= 0 ? 75 : 0;
+			const angle = Math.atan2(dy, dx);
+			return 90 * (1 - angle / Math.PI);
+		};
+
+		hit.addEventListener("pointerdown", (event) => {
+			if (event.button !== 0) return;
+			gauge.classList.add("is-dragging");
+			hit.setPointerCapture(event.pointerId);
+			applyUser(slopeFromPointer(event));
+		});
+		hit.addEventListener("pointermove", (event) => {
+			if (!gauge.classList.contains("is-dragging")) return;
+			applyUser(slopeFromPointer(event));
+		});
+		const endDrag = () => {
+			gauge.classList.remove("is-dragging");
+		};
+		hit.addEventListener("pointerup", endDrag);
+		hit.addEventListener("pointercancel", endDrag);
+
+		if (!reduce && typeof IntersectionObserver !== "undefined" && below) {
+			gauge.classList.add("is-armed");
+			gauge.style.setProperty("--slope", "0");
+			value.textContent = "0°";
+			setLabel(0);
+
+			const watch = () => {
+				const raw = Number.parseFloat(getComputedStyle(gauge).getPropertyValue("--slope"));
+				const shown = Number.isFinite(raw) ? Math.min(65, Math.round(raw)) : 0;
+				value.textContent = `${shown}°`;
+				setLabel(shown);
+				frame = requestAnimationFrame(watch);
+			};
+
+			gauge.addEventListener(
+				"animationend",
+				() => {
+					if (held) return;
+					cancelAnimationFrame(frame);
+					value.textContent = "65°";
+					setLabel(65);
+					value.removeAttribute("aria-hidden");
+					gauge.style.setProperty("--slope", "65");
+					gauge.classList.remove("is-playing");
+					gauge.classList.add("is-settled");
+				},
+				{ once: true },
+			);
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (!entries.some((entry) => entry.isIntersecting)) return;
+					observer.disconnect();
+					if (held) return;
+					gauge.classList.remove("is-armed");
+					value.setAttribute("aria-hidden", "true");
+					gauge.classList.add("is-playing");
+					watch();
+				},
+				{ threshold: 0.6, rootMargin: "0px 0px -10% 0px" },
+			);
+			observer.observe(gauge);
+		}
+	}
+</script>

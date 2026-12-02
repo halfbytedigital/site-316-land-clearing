@@ -13,6 +13,7 @@ const options = [
 ---
 
 <form
+	id="quote-form"
 	class="form-card"
 	data-contact-form
 	data-endpoint={endpoint}
@@ -20,6 +21,9 @@ const options = [
 	enctype="multipart/form-data"
 	action={endpoint || undefined}
 >
+	<input type="hidden" name="acres" value="" />
+	<input type="hidden" name="density" value="" />
+	<input type="hidden" name="terrain" value="" />
 	<div class="form-grid">
 		<label class="field">
 			Name
@@ -61,7 +65,13 @@ const options = [
 <script>
 	const form = document.querySelector("[data-contact-form]");
 	const status = document.querySelector("[data-form-status]");
-	const requested = new URLSearchParams(window.location.search).get("service");
+	const params = new URLSearchParams(window.location.search);
+	for (const name of ["acres", "density", "terrain"]) {
+		const field = form?.querySelector(`input[name="${name}"]`);
+		const value = params.get(name);
+		if (field instanceof HTMLInputElement && value && field.value === "") field.value = value;
+	}
+	const requested = params.get("service");
 	const serviceField = form?.querySelector('select[name="service"]');
 	if (
 		requested &&

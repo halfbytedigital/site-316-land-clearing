@@ -56,6 +56,7 @@ export type SiteColors = {
 	text: string;
 	muted: string;
 	line: string;
+	warning: string;
 };
 
 /** Leave formEndpoint empty to keep the contact form from submitting. */
@@ -508,5 +509,6 @@ export const site = {
 		text: "#f0efe7",
 		muted: "#a5b6aa",
 		line: "rgba(255, 255, 255, 0.14)",
+		warning: "#e6b325",
 	} satisfies SiteColors,
 };
